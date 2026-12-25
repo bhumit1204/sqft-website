@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Careers editor · Square Foot Innovations</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&family=Playfair+Display:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+ body{background:var(--cream)}
+ .adm{width:min(1180px,94vw);margin:40px auto 80px}
+ .adm h1{font-size:2.6rem;margin:6px 0 4px}
+ .steps{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 30px;font-size:.85rem}
+ .steps span{background:var(--paper);border:1px solid var(--line);border-radius:100px;padding:8px 14px}
+ .steps b{color:var(--gold)}
+ .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+ .box{background:var(--paper);border-radius:18px;padding:26px;border:1px solid var(--line)}
+ .box h2{font-size:1.5rem;margin:0 0 14px}
+ .form{background:none;padding:0}
+ .list{display:grid;gap:10px}
+ .item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+ .item small{color:var(--muted);display:block}
+ .item .acts{display:flex;gap:6px}
+ .mini{padding:7px 12px;border-radius:100px;border:1px solid var(--line);font-size:.78rem}
+ .mini:hover{background:var(--green);color:var(--cream)}
+ .mini.del:hover{background:#a33;border-color:#a33}
+ .off{opacity:.5}
+ .tabs{display:flex;gap:8px;margin-bottom:16px}
+ .hint{font-size:.8rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+ .dl{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin-top:24px;background:var(--green);color:var(--cream);border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+ @media(max-width:860px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body style="padding-bottom:0">
+<div class="adm">
+ <a href="/careers/" style="font-size:.85rem;color:var(--gold)">← Back to careers page</a>
+ <h1>Careers <em>editor</em></h1>
+ <p style="color:var(--muted)">Add or edit job openings and team updates. Nothing is published until you upload the downloaded file.</p>
+ <div class="steps"><span><b>1</b> Add / edit below</span><span><b>2</b> Click “Download careers.json”</span><span><b>3</b> Upload it to <code>/data/careers.json</code> on your hosting (replace the old one)</span></div>
+
+ <div class="cols">
+  <div class="box">
+   <div class="tabs"><button class="chip" aria-pressed="true" data-t="job">Job opening</button><button class="chip" aria-pressed="false" data-t="upd">Team update</button></div>
+
+   <form class="form" id="jobForm">
+    <input type="hidden" name="idx">
+    <label>Job title<input name="title" required placeholder="e.g. Showroom Sales Executive"></label>
+    <label>Team<select name="team"><option value="">Square Foot Innovations</option><option value="Neo Design · Associate">Neo Design · Associate (interiors &amp; 3D)</option></select></label>
+    <div class="row">
+     <label>Department<input name="department" list="depts" placeholder="Sales"><datalist id="depts"><option>Sales</option><option>Operations</option><option>Marketing</option><option>Accounts</option><option>Design</option></datalist></label>
+     <label>Type<select name="type"><option value="FULL_TIME">Full-time</option><option value="PART_TIME">Part-time</option><option value="INTERN">Internship</option><option value="CONTRACTOR">Contract</option></select></label>
+    </div>
+    <div class="row">
+     <label>Location<input name="location" value="Sangli, Maharashtra"></label>
+     <label>Experience<input name="experience" placeholder="1–3 years"></label>
+    </div>
+    <div class="row">
+     <label>Posted on<input type="date" name="posted" required></label>
+     <label>Apply by <span class="hint">(role hides after this)</span><input type="date" name="validThrough"></label>
+    </div>
+    <div class="row">
+     <label>Salary text <span class="hint">(optional, shown)</span><input name="salary" placeholder="₹15,000–20,000 / month"></label>
+     <label>Show on site<select name="active"><option value="true">Yes — live</option><option value="false">No — hidden</option></select></label>
+    </div>
+    <label>Short summary<textarea name="summary" rows="3" required></textarea></label>
+    <label>What you will do <span class="hint">(one per line)</span><textarea name="responsibilities" rows="4"></textarea></label>
+    <label>What we are looking for <span class="hint">(one per line)</span><textarea name="requirements" rows="4"></textarea></label>
+    <div style="display:flex;gap:10px"><button class="btn btn-gold" type="submit">Save opening</button><button class="btn btn-line" type="reset">Clear</button></div>
+   </form>
+
+   <form class="form" id="updForm" hidden>
+    <input type="hidden" name="idx">
+    <div class="row">
+     <label>Date<input type="date" name="date" required></label>
+     <label>Tag<input name="tag" list="tags" placeholder="Hiring"><datalist id="tags"><option>Hiring</option><option>News</option><option>Team</option><option>Event</option></datalist></label>
+    </div>
+    <label>Headline<input name="title" required></label>
+    <label>Text<textarea name="text" rows="4" required></textarea></label>
+    <label>Link <span class="hint">(optional)</span><input name="link" placeholder="/tiles/"></label>
+    <div style="display:flex;gap:10px"><button class="btn btn-gold" type="submit">Save update</button><button class="btn btn-line" type="reset">Clear</button></div>
+   </form>
+  </div>
+
+  <div>
+   <div class="box"><h2>Openings</h2><div class="list" id="jobList"></div></div>
+   <div class="box" style="margin-top:20px"><h2>Updates</h2><div class="list" id="updList"></div></div>
+   <div class="box" style="margin-top:20px"><h2>Settings</h2>
+    <form class="form" id="setForm">
+     <label>WhatsApp number for applications<input name="whatsapp" placeholder="919511911711"></label>
+     <label>Careers email <span class="hint">(optional)</span><input name="applyEmail" type="email" placeholder="careers@yourdomain.com"></label>
+    </form>
+   </div>
+  </div>
+ </div>
+ <div class="dl"><span>Changes are kept in this browser until you download. <label style="cursor:pointer;text-decoration:underline">Load a careers.json<input type="file" accept=".json" id="load" hidden></label></span><button class="btn btn-gold" id="download">Download careers.json</button></div>
+</div>
+<script>
+(function(){
+ var d=document, KEY='sqft-careers-draft', data={settings:{},updates:[],jobs:[]};
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+ function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function lines(s){return String(s||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+ function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+ var today=new Date().toISOString().slice(0,10);
+ var jf=d.getElementById('jobForm'), uf=d.getElementById('updForm'), sf=d.getElementById('setForm');
+ function resetDates(){jf.posted.value=today;uf.date.value=today}
+ function render(){
+  d.getElementById('jobList').innerHTML=data.jobs.length?data.jobs.map(function(j,i){var exp=j.validThrough&&j.validThrough<today;return '<div class="item'+(j.active===false||exp?' off':'')+'"><div><b>'+esc(j.title)+'</b><small>'+esc(j.department)+' · posted '+esc(j.posted)+(exp?' · expired':'')+(j.active===false?' · hidden':'')+'</small></div><div class="acts"><button class="mini" data-e="j'+i+'">Edit</button><button class="mini del" data-x="j'+i+'">Delete</button></div></div>'}).join(''):'<p class="hint">No openings yet.</p>';
+  d.getElementById('updList').innerHTML=data.updates.length?data.updates.map(function(u,i){return '<div class="item"><div><b>'+esc(u.title)+'</b><small>'+esc(u.tag)+' · '+esc(u.date)+'</small></div><div class="acts"><button class="mini" data-e="u'+i+'">Edit</button><button class="mini del" data-x="u'+i+'">Delete</button></div></div>'}).join(''):'<p class="hint">No updates yet.</p>';
+  sf.whatsapp.value=data.settings.whatsapp||''; sf.applyEmail.value=data.settings.applyEmail||'';
+ }
+ function init(obj){data={settings:obj.settings||{},updates:obj.updates||[],jobs:obj.jobs||[]};render();}
+ var draft=null;try{draft=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(draft) init(draft); else fetch('/data/careers.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(init).catch(function(){render()});
+ resetDates();
+ d.querySelectorAll('.tabs .chip').forEach(function(b){b.onclick=function(){d.querySelectorAll('.tabs .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});jf.hidden=b.dataset.t!=='job';uf.hidden=b.dataset.t!=='upd';}});
+ jf.onsubmit=function(e){e.preventDefault();var f=jf,j={id:'',title:f.title.value.trim(),team:f.team.value,department:f.department.value.trim(),type:f.type.value,location:f.location.value.trim(),experience:f.experience.value.trim(),salary:f.salary.value.trim(),posted:f.posted.value,validThrough:f.validThrough.value,summary:f.summary.value.trim(),responsibilities:lines(f.responsibilities.value),requirements:lines(f.requirements.value),active:f.active.value==='true'};
+  var i=f.idx.value; if(i!==''){j.id=data.jobs[+i].id;data.jobs[+i]=j}else{var base=slug(j.title),id=base,n=2;while(data.jobs.some(function(x){return x.id===id}))id=base+'-'+(n++);j.id=id;data.jobs.unshift(j)}
+  f.reset();f.idx.value='';resetDates();save();render();};
+ uf.onsubmit=function(e){e.preventDefault();var f=uf,u={date:f.date.value,tag:f.tag.value.trim()||'Update',title:f.title.value.trim(),text:f.text.value.trim()};if(f.link.value.trim())u.link=f.link.value.trim();
+  var i=f.idx.value;if(i!=='')data.updates[+i]=u;else data.updates.unshift(u);f.reset();f.idx.value='';resetDates();save();render();};
+ [jf,uf].forEach(function(f){f.addEventListener('reset',function(){setTimeout(function(){f.idx.value='';resetDates()})})});
+ sf.oninput=function(){data.settings.whatsapp=sf.whatsapp.value.trim();data.settings.applyEmail=sf.applyEmail.value.trim();save()};
+ d.addEventListener('click',function(e){var b=e.target.closest('[data-e],[data-x]');if(!b)return;var k=b.dataset.e||b.dataset.x,t=k[0],i=+k.slice(1);
+  if(b.dataset.x){if(confirm('Delete this item?')){(t==='j'?data.jobs:data.updates).splice(i,1);save();render()}return}
+  if(t==='j'){var j=data.jobs[i];d.querySelector('[data-t=job]').click();['title','team','department','type','location','experience','salary','posted','validThrough','summary'].forEach(function(n){jf[n].value=j[n]||''});jf.responsibilities.value=(j.responsibilities||[]).join('\n');jf.requirements.value=(j.requirements||[]).join('\n');jf.active.value=String(j.active!==false);jf.idx.value=i;jf.scrollIntoView({behavior:'smooth'})}
+  else{var u=data.updates[i];d.querySelector('[data-t=upd]').click();['date','tag','title','text','link'].forEach(function(n){uf[n].value=u[n]||''});uf.idx.value=i;uf.scrollIntoView({behavior:'smooth'})}});
+ d.getElementById('download').onclick=function(){var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=d.createElement('a');a.href=URL.createObjectURL(b);a.download='careers.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+ d.getElementById('load').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){try{init(JSON.parse(t));save()}catch(x){alert('That file is not valid careers JSON.')}})};
+})();
+</script>
+</body>
+</html>

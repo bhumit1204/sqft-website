@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /careers/admin.html
+
+Sitemap: https://www.sqftinnovations.com/sitemap.xml
