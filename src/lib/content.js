@@ -86,8 +86,14 @@ export async function getContent() {
   } else if (projectId) {
     const { createClient } = await import('@sanity/client');
     const client = createClient({ projectId, dataset, apiVersion: '2024-10-01', useCdn: false });
-    cache = normalize(await client.fetch(QUERY));
-    console.log(`[content] loaded from Sanity project ${projectId}/${dataset}`);
+    const res = await client.fetch(QUERY);
+    if (!res || !res.products || res.products.length === 0 || !res.settings) {
+      console.warn(`[content] Sanity project ${projectId}/${dataset} has no content yet — using src/data/seed.json. Load the starter content first.`);
+      cache = normalize({ ...seed, settings: { ...seed.settings, careersWhatsapp: seed.careers.whatsapp, careersEmail: seed.careers.applyEmail } });
+    } else {
+      cache = normalize(res);
+      console.log(`[content] loaded from Sanity project ${projectId}/${dataset}`);
+    }
   } else {
     cache = normalize({ ...seed, settings: { ...seed.settings, careersWhatsapp: seed.careers.whatsapp, careersEmail: seed.careers.applyEmail } });
     console.log('[content] SANITY_PROJECT_ID not set — using src/data/seed.json');

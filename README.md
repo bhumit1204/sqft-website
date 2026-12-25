@@ -23,7 +23,7 @@ Until `SANITY_PROJECT_ID` is set, the site builds from `src/data/seed.json`, so 
 1. Sign up at **sanity.io** (Google login works) and open **sanity.io/manage**.
 2. Click **Create new project**. Name it `sqft` and choose the **Free** plan.
 3. When asked for a dataset, use **production** with **Public** visibility. The website reads published content without a password; drafts stay private.
-4. Copy the **Project ID** (8 characters, e.g. `a1b2c3d4`).
+4. Project ID: **`wf9i5jp0`**. It's already filled in under `studio/`.
 
 ### 2. Allow the website and the admin panel to talk to Sanity
 On sanity.io/manage, open your project → **API**:
@@ -32,8 +32,7 @@ On sanity.io/manage, open your project → **API**:
 
 ### 3. Deploy the admin panel and load the content (from GitHub, no terminal)
 1. In GitHub, open this repository → **Settings → Secrets and variables → Actions**.
-   - **Variables** tab → **New repository variable**: `SANITY_STUDIO_PROJECT_ID` = your Project ID.
-   - **Secrets** tab → **New repository secret**: `SANITY_AUTH_TOKEN` = the token from step 2.
+   - **Secrets** tab → **New repository secret**: `SANITY_AUTH_TOKEN` = the token from step 2. The project ID is already in the code, so no variable is needed.
 2. Go to **Actions → Admin panel (Sanity Studio) → Run workflow**. Tick **Load the starter content**, then click **Run**.
 3. When the run turns green (2–3 minutes), the admin panel is live at **https://sqft.sanity.studio** with all current content and photos loaded.
 
@@ -43,14 +42,14 @@ On sanity.io/manage, open your project → **API**:
 cd studio
 npm install
 npx sanity login
-SANITY_STUDIO_PROJECT_ID=<id> npm run import-seed
-SANITY_STUDIO_PROJECT_ID=<id> npx sanity deploy
+npm run import-seed
+npx sanity deploy
 ```
 </details>
 
 ### 4. Point the website at Sanity (Vercel)
 1. In Vercel, open **sqft-website → Settings → Environment Variables** and add:
-   - `SANITY_PROJECT_ID` = your Project ID
+   - `SANITY_PROJECT_ID` = `wf9i5jp0`
    - `SANITY_DATASET` = `production`
 2. Go to **Deployments**, click **⋯** on the latest one → **Redeploy**. The build log should say `loaded from Sanity project …`.
 
@@ -87,7 +86,7 @@ Photos uploaded in the admin panel are resized and converted to WebP automatical
 npm install
 npm run dev          # http://localhost:4321  (uses seed.json unless .env has SANITY_PROJECT_ID)
 npm run build        # builds dist/
-cd studio && npm install && SANITY_STUDIO_PROJECT_ID=<id> npm run dev   # admin panel on http://localhost:3333
+cd studio && npm install && npm run dev   # admin panel on http://localhost:3333
 ```
 If you change `src/data/seed.json`, regenerate the starter-content package with `cd studio && node seed/make-seed.mjs`.
 

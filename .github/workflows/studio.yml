@@ -2,8 +2,8 @@
 # and can load the starter content into Sanity.
 #
 # One-time setup in GitHub → Settings → Secrets and variables → Actions:
-#   Variables tab → New variable:  SANITY_STUDIO_PROJECT_ID = <your Sanity project ID>
-#   Secrets tab   → New secret:    SANITY_AUTH_TOKEN        = <a Sanity token with Editor rights>
+#   Secrets tab → New repository secret:  SANITY_AUTH_TOKEN = <a Sanity token with Editor rights>
+# (The project ID wf9i5jp0 is already in studio/sanity.cli.js.)
 name: Admin panel (Sanity Studio)
 
 on:
@@ -25,12 +25,12 @@ jobs:
         working-directory: studio
     env:
       SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
-      SANITY_STUDIO_PROJECT_ID: ${{ vars.SANITY_STUDIO_PROJECT_ID }}
+      SANITY_STUDIO_PROJECT_ID: ${{ vars.SANITY_STUDIO_PROJECT_ID || 'wf9i5jp0' }}
     steps:
       - name: Check setup
         run: |
-          if [ -z "$SANITY_STUDIO_PROJECT_ID" ] || [ -z "$SANITY_AUTH_TOKEN" ]; then
-            echo "::error::Add the SANITY_STUDIO_PROJECT_ID variable and SANITY_AUTH_TOKEN secret first (see the top of this file)."
+          if [ -z "$SANITY_AUTH_TOKEN" ]; then
+            echo "::error::Add the SANITY_AUTH_TOKEN secret first (see the top of this file)."
             exit 1
           fi
         working-directory: .

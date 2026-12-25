@@ -3,7 +3,7 @@ import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemas/index.js';
 
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'REPLACE_WITH_PROJECT_ID';
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'wf9i5jp0';
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production';
 const SINGLETONS = new Set(['siteSettings']);
 
