@@ -2,8 +2,8 @@
 // otherwise from src/data/seed.json (the same content, so the site always builds).
 import seed from '../data/seed.json';
 
-const projectId = process.env.SANITY_PROJECT_ID || import.meta.env.SANITY_PROJECT_ID;
-const dataset = process.env.SANITY_DATASET || import.meta.env.SANITY_DATASET || 'production';
+const projectId = process.env.SANITY_PROJECT_ID || process.env.SANITY_STUDIO_PROJECT_ID || import.meta.env.SANITY_PROJECT_ID;
+const dataset = (process.env.SANITY_DATASET || import.meta.env.SANITY_DATASET || 'production').trim();
 
 const IMG = `{alt, "src": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height}`;
 const QUERY = `{
