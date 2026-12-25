@@ -142,7 +142,7 @@ em{font-style:italic;color:var(--gold)}
 .dark .img-rv{--cover:var(--green-3)}
 
 /* Rail: swipe on phone, grid on desktop */
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:4px 20px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:none;-webkit-overflow-scrolling:touch;margin-inline:-20px;padding:4px 20px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{flex:0 0 78%;scroll-snap-align:start}
 /* Cards inside a swipe row never animate on their own: changing them mid-swipe makes mobile browsers snap the row back. The row reveals as a whole instead. */
@@ -181,7 +181,7 @@ em{font-style:italic;color:var(--gold)}
 .brand.assoc .badge{color:var(--gold-2)}
 
 /* Space finder */
-.finder-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 22px;padding:0 20px 4px;scroll-snap-type:x proximity}
+.finder-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 22px;padding:0 20px 4px}
 .finder-tabs::-webkit-scrollbar{display:none}
 .ftab{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:100px;border:1px solid rgba(245,238,227,.2);font-size:.9rem;color:rgba(245,238,227,.8);transition:.3s}
 .ftab svg{width:18px;height:18px}
@@ -206,7 +206,7 @@ em{font-style:italic;color:var(--gold)}
 .ex-tabs::-webkit-scrollbar{display:none}
 .ex-tab{flex:none;min-height:46px;padding:10px 18px;border-radius:100px;border:1px solid var(--line);font-size:.9rem;position:relative;overflow:hidden;transition:color .3s,border-color .3s}
 .ex-tab .c{display:none}
-.ex-tab .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);width:0}
+.ex-tab .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);width:0;display:none}
 .ex-tab[aria-selected=true]{background:var(--green);color:var(--cream);border-color:var(--green)}
 .ex-tab[aria-selected=true] .bar{animation:bar 6s linear forwards}
 @keyframes bar{to{width:100%}}
@@ -434,7 +434,7 @@ em{font-style:italic;color:var(--gold)}
   .ex-tab .c{display:inline;font-family:var(--sans);font-size:.7rem;letter-spacing:.2em}
   .ex-tab[aria-selected=true]{background:none;color:var(--green);padding-left:22px;border-color:var(--line)}
   .ex-tab[aria-selected=true]::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);translate:0 -50%}
-  .ex-tab .bar{bottom:-1px;height:1px}
+  .ex-tab .bar{bottom:-1px;height:1px;display:block}
   .spec{left:18px;right:18px;bottom:18px;padding:18px 20px}
   .spec b{font-size:1.05rem}
   .crit{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}

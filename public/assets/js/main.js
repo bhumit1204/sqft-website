@@ -64,6 +64,8 @@
   // Material explorer
   var ex = d.querySelector('[data-explorer]');
   if (ex) {
+    // Auto-advance only on desktop: on phones, changing the page while someone swipes can make the browser jump swipe rows back.
+    var autoplay = w.matchMedia('(pointer:fine) and (min-width:900px)').matches;
     var tabs = ex.querySelectorAll('.ex-tab'), view = ex.querySelector('.ex-view'),
         img = view.querySelector('img'), specs = view.querySelectorAll('.spec b'), idx = 0, timer;
     function show(i, user) {
@@ -77,7 +79,7 @@
         specs.forEach(function (b, k) { b.textContent = data[k]; });
         ex.querySelectorAll('.spec small').forEach(function (s, k) { s.textContent = t.dataset['l' + (k + 1)]; });
       }, reduce ? 0 : 430);
-      clearTimeout(timer); if (!reduce) timer = setTimeout(function () { show((idx + 1) % tabs.length); }, 6000);
+      clearTimeout(timer); if (!reduce && autoplay) timer = setTimeout(function () { show((idx + 1) % tabs.length); }, 6000);
     }
     tabs.forEach(function (t, k) {
       t.addEventListener('click', function () { show(k, true); });
