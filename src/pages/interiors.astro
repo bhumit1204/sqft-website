@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Img from '../components/Img.astro';
+import Feat from '../components/Feat.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { getContent } from '../lib/content.js';
+import { ARROW, wa, crumbsLd, faqLd } from '../lib/util.js';
+const c = await getContent();
+const s = c.settings;
+const site = String(Astro.site).replace(/\/$/, '');
+const A = s.associate.name;
+const hero = s.photos.interiorsHero;
+const mood = s.photos.interiorsGallery.slice(0, 4);
+const svc = [
+  { icon: 'texture', title: 'Interior design', text: 'Layouts, concepts and material boards for homes, offices and retail.' },
+  { icon: 'layers', title: '3D visualisation', text: 'Photoreal renders that show light, texture and colour before you build.' },
+  { icon: 'sparkle', title: 'Walkthroughs', text: 'Short 3D walkthrough videos to experience the space.' },
+  { icon: 'ruler', title: 'Material planning', text: 'Finishes specified from the sqft range, with quantities.' },
+];
+const steps = [['Brief', 'Share your space, needs and budget.'], ['Concept', 'Layouts and a mood for the space.'], ['3D', 'See it rendered with real materials.'], ['Materials', 'Pick finishes at the showroom and get a quote.']];
+---
+<Base title={`Interior Design & 3D Visualisation in ${s.city} | with ${A}`}
+  description={`Interior design, 3D renders and walkthroughs in ${s.city} — offered by ${s.name} with associate studio ${A}, with surfaces chosen from the sqft range.`}
+  path="/interiors/" active="interiors" preload={hero?.src}
+  lds={[crumbsLd([['Home', '/'], ['Interiors & 3D', '/interiors/']], site), ...(s.interiorsFaq?.length ? [faqLd(s.interiorsFaq)] : [])]}>
+<main id="main">
+<section class="phero">
+ <div class="wrap phero-grid">
+  <div>
+   <Crumbs items={[['Home', '/'], ['Interiors & 3D', '/interiors/']]} />
+   <p class="eyebrow" style="margin-top:22px">In association with {A}</p>
+   <h1>Interiors &amp; 3D, <em>designed around your surfaces.</em></h1>
+   <p class="lead">{A}, an interior design and 3D visualisation studio, works with {s.name} as our associate. Plan the space, see it in 3D, and choose every finish from one showroom.</p>
+   <div class="hero-actions"><a class="btn btn-gold" href={wa(s.whatsapp, 'Hello, I would like to discuss an interior design / 3D project.')} target="_blank" rel="noopener">Discuss a project <Fragment set:html={ARROW} /></a><a class="btn btn-line" href="/careers/">Careers in design</a></div>
+  </div>
+  <figure class="img-rv"><Img img={hero} eager /></figure>
+ </div>
+</section>
+<section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">What’s offered</span><h2>From concept <em>to 3D.</em></h2></div><Feat items={svc} /></div></section>
+<section class="sec dark"><div class="wrap"><div class="rv"><span class="eyebrow">The process</span><h2>Four steps, <em>one team.</em></h2></div>
+ <div class="values">{steps.map(([a, x], i) => <div class={`rv d${i % 3}`}><b>0{i + 1} · {a}</b><p>{x}</p></div>)}</div></div></section>
+{mood.length >= 2 && <section class="sec bg-cream"><div class="wrap"><div class="rv"><span class="eyebrow">Mood</span><h2>Spaces built from <em>our surfaces.</em></h2><p class="note">Inspiration imagery of products from our range.</p></div>
+ <div class="gallery">{mood.map((g) => <figure class="img-rv"><Img img={g} /></figure>)}</div></div></section>}
+<Faq faq={s.interiorsFaq || []} cls="" />
+<Cta title="Have a space in mind?" em="Let’s plan it." text="Share a few photos or a floor plan on WhatsApp to get started." />
+</main>
+</Base>

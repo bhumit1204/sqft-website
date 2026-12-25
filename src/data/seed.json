@@ -1,0 +1,1380 @@
+{
+ "settings": {
+  "siteUrl": "https://www.sqftinnovations.com",
+  "name": "Square Foot Innovations",
+  "tagline": "Smart living solutions for every square foot",
+  "street": "F-10, 3rd Floor, Skyview Tower, College Corner",
+  "city": "Sangli",
+  "region": "Maharashtra",
+  "pin": "416416",
+  "phones": [
+   "+91 95119 11711",
+   "+91 77070 75858"
+  ],
+  "whatsapp": "919511911711",
+  "email": "",
+  "instagram": "",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Skyview+Tower+College+Corner+Sangli",
+  "heroLead": "Facades, walls, ceilings, doors and floors — a complete range of architectural surfaces from brands we trust, chosen for how they look and how they last.",
+  "associate": {
+   "name": "Neo Design",
+   "text": "Interior design and 3D visualisation, working alongside sqft so you can plan the space and choose its surfaces in one place.",
+   "tags": [
+    "Interior design",
+    "3D renders",
+    "Walkthroughs"
+   ]
+  },
+  "homeFaq": [
+   {
+    "q": "Where is Square Foot Innovations located?",
+    "a": "Our showroom is at F-10, 3rd Floor, Skyview Tower, College Corner, Sangli, Maharashtra 416416. Call +91 95119 11711 or +91 77070 75858 before you visit."
+   },
+   {
+    "q": "Which brands does Square Foot Innovations represent?",
+    "a": "We are the channel partner for Flexibond — ACP sheets, louvers, soffit panels, WPC doors, PVC/WPC frames and foam boards — and for Seron Granito tiles."
+   },
+   {
+    "q": "Where can I buy ACP sheets and louvers in Sangli?",
+    "a": "You can see and buy Flexibond ACP sheets (3, 4 and 6 mm) and louver panels at our College Corner showroom in Sangli."
+   },
+   {
+    "q": "Do you help with interior design?",
+    "a": "Yes. Interior design and 3D visualisation are offered with our associate, Neo Design, so you can see your space and its materials before work begins."
+   },
+   {
+    "q": "How do I get a quote?",
+    "a": "Send the product, size and quantity on WhatsApp to +91 95119 11711, or use the enquiry form on our contact page."
+   }
+  ],
+  "interiorsFaq": [
+   {
+    "q": "Who provides interior design at Square Foot Innovations?",
+    "a": "Interior design and 3D visualisation are offered through our associate, Neo Design, working alongside the sqft team in Sangli."
+   },
+   {
+    "q": "Can I see my interior in 3D before work starts?",
+    "a": "Yes. 3D renders and walkthroughs let you see layouts, lighting and finishes before anything is built."
+   },
+   {
+    "q": "Can the design use products from your showroom?",
+    "a": "Yes. Surfaces such as louvers, ACP, WPC doors, foam boards and Seron tiles can be specified directly from our range."
+   }
+  ],
+  "materialEdit": [
+   {
+    "name": "Slatted Louvers",
+    "image": {
+     "src": "/assets/img/walnut-slatted-louver-room.webp",
+     "w": 634,
+     "h": 1140,
+     "alt": "Walnut slatted louver wall in a living room"
+    },
+    "specs": [
+     {
+      "label": "Profile",
+      "value": "150 × 3060 mm"
+     },
+     {
+      "label": "Finish",
+      "value": "Walnut FBL 101"
+     },
+     {
+      "label": "Collection",
+      "value": "Aestilo"
+     }
+    ]
+   },
+   {
+    "name": "ACP Sheets",
+    "image": {
+     "src": "/assets/img/acp-glass-facade.webp",
+     "w": 520,
+     "h": 700,
+     "alt": "Silver ACP cladding on a glass facade"
+    },
+    "specs": [
+     {
+      "label": "Thickness",
+      "value": "3 · 4 · 6 mm"
+     },
+     {
+      "label": "Series",
+      "value": "Metallic · Solid"
+     },
+     {
+      "label": "Option",
+      "value": "Fire-resistant"
+     }
+    ]
+   },
+   {
+    "name": "Seron Tiles",
+    "image": {
+     "src": "/assets/img/seron-kingstone-white.webp",
+     "w": 720,
+     "h": 883,
+     "alt": "Seron Kingstone White Paper Matt tile"
+    },
+    "specs": [
+     {
+      "label": "Size",
+      "value": "600 × 1200 mm"
+     },
+     {
+      "label": "Finish",
+      "value": "Paper Matt"
+     },
+     {
+      "label": "Design",
+      "value": "Kingstone White"
+     }
+    ]
+   },
+   {
+    "name": "Foam Boards",
+    "image": {
+     "src": "/assets/img/pvc-wpc-foam-board.webp",
+     "w": 550,
+     "h": 750,
+     "alt": "White PVC WPC foam boards"
+    },
+    "specs": [
+     {
+      "label": "Sheet",
+      "value": "8 × 4 ft"
+     },
+     {
+      "label": "Thickness",
+      "value": "5 – 35 mm"
+     },
+     {
+      "label": "Works like",
+      "value": "Wood"
+     }
+    ]
+   }
+  ],
+  "homeSeoTitle": "ACP Sheets, Louvers, WPC Doors & Tiles in Sangli | Square Foot Innovations",
+  "homeSeoDescription": "Square Foot Innovations (sqft) is Sangli’s architectural surfaces company — channel partner for Flexibond (ACP sheets, louvers, soffit panels, WPC doors, foam boards) and Seron Granito tiles, with interiors & 3D by associate Neo Design.",
+  "photos": {
+   "heroImages": [
+    {
+     "src": "/assets/img/soffit-panels-porch.webp",
+     "w": 560,
+     "h": 730,
+     "alt": "Porch with wood-finish soffit panels and downlights"
+    },
+    {
+     "src": "/assets/img/louver-feature-wall.webp",
+     "w": 540,
+     "h": 730,
+     "alt": "Wood-finish louver feature wall"
+    },
+    {
+     "src": "/assets/img/seron-ribbed-tile.webp",
+     "w": 486,
+     "h": 664,
+     "alt": "Seron ribbed textured tile"
+    }
+   ],
+   "associateImage": {
+    "src": "/assets/img/wpc-door-interior.webp",
+    "w": 520,
+    "h": 730,
+    "alt": "Light interior with a wood-finish WPC door"
+   },
+   "interiorsHero": {
+    "src": "/assets/img/walnut-slatted-louver-room.webp",
+    "w": 634,
+    "h": 1140,
+    "alt": "Living room interior with a walnut slatted louver wall"
+   },
+   "interiorsGallery": [
+    {
+     "src": "/assets/img/louver-feature-wall.webp",
+     "w": 540,
+     "h": 730,
+     "alt": "Louver feature wall with warm lighting"
+    },
+    {
+     "src": "/assets/img/wpc-door-interior.webp",
+     "w": 520,
+     "h": 730,
+     "alt": "Interior with light wood WPC door"
+    },
+    {
+     "src": "/assets/img/materials-collection.webp",
+     "w": 980,
+     "h": 770,
+     "alt": "Marble, ribbed, wood and metallic surfaces together"
+    },
+    {
+     "src": "/assets/img/louver-wall-plant.webp",
+     "w": 480,
+     "h": 680,
+     "alt": "Slatted louver wall with indoor plant"
+    }
+   ],
+   "aboutHero": {
+    "src": "/assets/img/materials-collection.webp",
+    "w": 980,
+    "h": 770,
+    "alt": "Collection of louver, marble tile, ribbed tile and metallic panels"
+   },
+   "aboutImage": {
+    "src": "/assets/img/architectural-surfaces-range.webp",
+    "w": 1080,
+    "h": 440,
+    "alt": "Soffit panels, WPC/PVC panels, louvers and ACP sheets"
+   },
+   "careersHero": {
+    "src": "/assets/img/walnut-slatted-louver-room.webp",
+    "w": 634,
+    "h": 1140,
+    "alt": "Interior finished with walnut slatted louvers"
+   }
+  }
+ },
+ "brands": [
+  {
+   "slug": "flexibond",
+   "order": 1,
+   "name": "Flexibond",
+   "tagline": "An Attachment",
+   "seoTitle": "Flexibond Channel Partner in Sangli | ACP, Louvers, Soffits, WPC Doors & Boards",
+   "seoDescription": "Square Foot Innovations is the Flexibond channel partner in Sangli for ACP sheets, louvers, soffit panels, WPC solid doors, PVC/WPC frames and foam boards.",
+   "h1": "Flexibond,",
+   "h1Em": "every surface.",
+   "intro": "Flexibond covers the surfaces a modern building needs — from the aluminium composite skin on the outside to the louvered feature wall, the soffit overhead and the water-proof door inside. As their channel partner in Sangli, we stock and display the range.",
+   "logo": {
+    "src": "/assets/img/logo-flexibond.png",
+    "w": 520,
+    "h": 113,
+    "alt": "Flexibond logo"
+   },
+   "hero": {
+    "src": "/assets/img/architectural-surfaces-range.webp",
+    "w": 1080,
+    "h": 440,
+    "alt": "Flexibond soffit panels, WPC/PVC panels, louvers and ACP sheets"
+   },
+   "points": [
+    {
+     "icon": "feather",
+     "title": "Lightweight",
+     "text": "Panels and boards that are easy to handle and quick to install."
+    },
+    {
+     "icon": "drop",
+     "title": "Moisture & termite resistant",
+     "text": "WPC doors, boards and louvers built for Indian weather."
+    },
+    {
+     "icon": "sun",
+     "title": "Weather ready",
+     "text": "Exterior ACP, louvers and soffits that hold their finish."
+    },
+    {
+     "icon": "flame",
+     "title": "Safety options",
+     "text": "Fire-retardant doors and fire-resistant ACP on request."
+    }
+   ],
+   "featured": {
+    "eyebrow": "ACP finishes",
+    "title": "A finish for",
+    "titleEm": "every vision.",
+    "text": "Flexibond ACP comes in three finish families, in 3, 4 and 6 mm, with fire-resistant panels on request.",
+    "product": "acp-sheets",
+    "linkText": "ACP sheets",
+    "swatches": [
+     {
+      "name": "Metallic series",
+      "from": "#8d9196",
+      "to": "#d7d9dc",
+      "darkText": false
+     },
+     {
+      "name": "Solid series",
+      "from": "#9d1417",
+      "to": "#c8201f",
+      "darkText": false
+     },
+     {
+      "name": "Premium series",
+      "from": "#e9e7e2",
+      "to": "#ffffff",
+      "darkText": true
+     }
+    ]
+   }
+  },
+  {
+   "slug": "seron",
+   "order": 2,
+   "name": "Seron Granito",
+   "tagline": "We reinvent marble",
+   "seoTitle": "Seron Granito Channel Partner in Sangli | Tiles — Square Foot Innovations",
+   "seoDescription": "Square Foot Innovations is the Seron Granito channel partner in Sangli — large-format marble-look tiles in Paper Matt finish and ribbed textured tiles. See them at College Corner.",
+   "h1": "Seron Granito,",
+   "h1Em": "marble reinvented.",
+   "intro": "Seron Granito makes large-format tiles that capture the look of natural marble. As their channel partner, we show full-size Seron displays at our Sangli showroom — from the soft Kingstone White Paper Matt to sculpted ribbed wall tiles.",
+   "logo": {
+    "src": "/assets/img/logo-seron.png",
+    "w": 372,
+    "h": 141,
+    "alt": "Seron Granito logo"
+   },
+   "hero": {
+    "src": "/assets/img/seron-showroom-display.webp",
+    "w": 720,
+    "h": 844,
+    "alt": "Seron Granito tile displays at the Square Foot Innovations showroom"
+   },
+   "points": [
+    {
+     "icon": "sparkle",
+     "title": "Marble looks",
+     "text": "Natural veining with a calm, low-glare Paper Matt finish."
+    },
+    {
+     "icon": "ruler",
+     "title": "Large format",
+     "text": "600 × 1200 mm sizes for fewer joints."
+    },
+    {
+     "icon": "texture",
+     "title": "Textured walls",
+     "text": "Ribbed tiles that bring depth to feature walls."
+    },
+    {
+     "icon": "pin",
+     "title": "On display",
+     "text": "Full-size boards at our College Corner showroom."
+    }
+   ],
+   "featured": {
+    "eyebrow": "Featured",
+    "title": "Kingstone White,",
+    "titleEm": "Paper Matt.",
+    "text": "A soft white marble look with gentle grey veining, in 600 × 1200 mm — shown on full-size boards at our showroom alongside ribbed wall tiles.",
+    "product": "tiles",
+    "linkText": "Seron tiles",
+    "image": {
+     "src": "/assets/img/seron-kingstone-white.webp",
+     "w": 720,
+     "h": 883,
+     "alt": "Seron Kingstone White Paper Matt tile on display"
+    },
+    "swatches": []
+   }
+  }
+ ],
+ "products": [
+  {
+   "slug": "acp-sheets",
+   "order": 1,
+   "nav": "ACP Sheets",
+   "name": "ACP Sheets",
+   "short": "Aluminium composite panels for sleek facades",
+   "seoTitle": "ACP Sheets in Sangli | Flexibond Aluminium Composite Panels",
+   "seoDescription": "Buy Flexibond ACP sheets in Sangli — 3, 4 & 6 mm aluminium composite panels in metallic, solid and premium finishes, with fire-resistant options. Visit Square Foot Innovations, College Corner.",
+   "kicker": "Flexibond aluminium composite panels",
+   "h1": "ACP Sheets",
+   "h1Em": "in Sangli",
+   "intro": "Aluminium composite panels bond two thin aluminium skins to a lightweight core. The result is a rigid, flat, weather-ready sheet that gives buildings a sleek, modern skin — from shopfronts to full glass-and-metal facades.",
+   "brand": "flexibond",
+   "tags": [
+    "exterior",
+    "interior",
+    "commercial"
+   ],
+   "hero": {
+    "src": "/assets/img/acp-glass-facade.webp",
+    "w": 520,
+    "h": 700,
+    "alt": "Modern building facade clad in silver Flexibond ACP sheets with glass curtain wall"
+   },
+   "gallery": [
+    {
+     "src": "/assets/img/acp-sheet-cladding.webp",
+     "w": 520,
+     "h": 730,
+     "alt": "Grey ACP sheet cladding on a contemporary exterior"
+    },
+    {
+     "src": "/assets/img/premium-facade-soffit.webp",
+     "w": 540,
+     "h": 475,
+     "alt": "Facade combining ACP cladding and wooden soffit"
+    },
+    {
+     "src": "/assets/img/modern-house-cladding.webp",
+     "w": 440,
+     "h": 580,
+     "alt": "Modern house with ACP and wood-finish cladding"
+    }
+   ],
+   "features": [
+    {
+     "icon": "feather",
+     "title": "Strong & lightweight",
+     "text": "Aluminium skins that are rigid yet light in weight, so structures carry less load."
+    },
+    {
+     "icon": "layers",
+     "title": "Choice of thickness",
+     "text": "Available in 3 mm, 4 mm and 6 mm, with special sizes on request."
+    },
+    {
+     "icon": "sun",
+     "title": "Long-lasting finish",
+     "text": "A protective coating helps resist sun damage and keeps the shine."
+    },
+    {
+     "icon": "flame",
+     "title": "Fire-resistant options",
+     "text": "Fire-resistant panels are available on request for added safety."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "Flexibond"
+    },
+    {
+     "label": "Thickness",
+     "value": "3 mm, 4 mm, 6 mm*"
+    },
+    {
+     "label": "Finish series",
+     "value": "Metallic · Solid · Premium"
+    },
+    {
+     "label": "Fire-resistant grade",
+     "value": "Available on request"
+    },
+    {
+     "label": "Special sizes",
+     "value": "On request"
+    }
+   ],
+   "specNote": "*Thickness availability may vary by product grade. Special sizes are subject to availability.",
+   "apps": [
+    "Building facades",
+    "Commercial exteriors",
+    "Showrooms",
+    "Interior wall cladding",
+    "Signage & branding",
+    "Shopfronts"
+   ],
+   "faq": [
+    {
+     "q": "What thickness of ACP sheet do you supply?",
+     "a": "We supply Flexibond ACP sheets in 3 mm, 4 mm and 6 mm. Availability can vary by product grade, and special sizes can be arranged on request."
+    },
+    {
+     "q": "Which ACP finishes are available?",
+     "a": "Flexibond ACP comes in three families — the Metallic series, the Solid series (including bold colours like red) and the Premium series. You can see samples at our College Corner showroom in Sangli."
+    },
+    {
+     "q": "Are fire-resistant ACP sheets available?",
+     "a": "Yes. Fire-resistant ACP panels are available on request for projects that need added fire safety."
+    },
+    {
+     "q": "Can ACP sheets be used indoors?",
+     "a": "Yes. Besides facades and exteriors, ACP is widely used for interior wall cladding, signage and branding panels."
+    }
+   ]
+  },
+  {
+   "slug": "louvers",
+   "order": 2,
+   "nav": "Louvers",
+   "name": "Louvers",
+   "short": "Slatted panels that add depth and rhythm",
+   "seoTitle": "Wall Louvers & Louver Sheets in Sangli | Flexibond Slatted Panels",
+   "seoDescription": "Decorative louver sheets and slatted wall panels in Sangli. Moisture- and termite-resistant, in wood and solid tones — including the Aestilo Walnut FBL 101. See them at Square Foot Innovations.",
+   "kicker": "Flexibond decorative louver sheets",
+   "h1": "Louvers",
+   "h1Em": "that add depth",
+   "intro": "Louvers are designer surface panels with a linear, slatted profile. They bring depth, texture and a premium rhythm to walls and ceilings — indoors as feature walls and TV units, outdoors as warm, wood-look facades.",
+   "brand": "flexibond",
+   "tags": [
+    "exterior",
+    "interior",
+    "commercial"
+   ],
+   "hero": {
+    "src": "/assets/img/walnut-slatted-louver-room.webp",
+    "w": 634,
+    "h": 1140,
+    "alt": "Living room with a full-height walnut slatted louver wall from the Aestilo collection"
+   },
+   "gallery": [
+    {
+     "src": "/assets/img/louver-feature-wall.webp",
+     "w": 540,
+     "h": 730,
+     "alt": "Wood-finish louver feature wall with warm lighting"
+    },
+    {
+     "src": "/assets/img/louver-exterior-facade.webp",
+     "w": 520,
+     "h": 770,
+     "alt": "Exterior facade with vertical wooden louvers"
+    },
+    {
+     "src": "/assets/img/louver-wall-plant.webp",
+     "w": 480,
+     "h": 680,
+     "alt": "Slatted louver wall with indoor plant"
+    }
+   ],
+   "features": [
+    {
+     "icon": "sparkle",
+     "title": "Modern aesthetics",
+     "text": "A clean, linear design that lifts any space."
+    },
+    {
+     "icon": "texture",
+     "title": "Multiple finishes",
+     "text": "Wood-grain and solid tones to match your palette."
+    },
+    {
+     "icon": "drop",
+     "title": "Moisture & termite resistant",
+     "text": "Built for long-lasting performance in all conditions."
+    },
+    {
+     "icon": "tool",
+     "title": "Easy installation",
+     "text": "Lightweight panels for a quick, clean, seamless finish."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "Flexibond"
+    },
+    {
+     "label": "Featured collection",
+     "value": "Aestilo — Slatted Louvers"
+    },
+    {
+     "label": "Profile size",
+     "value": "150 × 3060 mm"
+    },
+    {
+     "label": "Featured finish",
+     "value": "Walnut · FBL 101 (Forestial Wood)"
+    },
+    {
+     "label": "Resistance",
+     "value": "Moisture & termite resistant"
+    }
+   ],
+   "specNote": "Finishes and sizes may vary by collection. Ask us for the current shade card.",
+   "apps": [
+    "Feature & TV walls",
+    "Ceilings & soffits",
+    "Partitions",
+    "Exterior facades",
+    "Reception & signage walls",
+    "Decorative interiors"
+   ],
+   "faq": [
+    {
+     "q": "Where can louver panels be used?",
+     "a": "Louvers work on interior feature walls, TV units, partitions, ceilings and soffits, reception and signage walls, and exterior facades."
+    },
+    {
+     "q": "Are louvers resistant to moisture and termites?",
+     "a": "Yes. Flexibond louver sheets are moisture and termite resistant, so they hold up well in Indian weather."
+    },
+    {
+     "q": "What size is the Aestilo slatted louver?",
+     "a": "The Aestilo slatted louver profile is 150 × 3060 mm. Our featured finish is Walnut, FBL 101."
+    },
+    {
+     "q": "Are louvers hard to install?",
+     "a": "No. The panels are lightweight and designed for hassle-free installation with a clean, seamless finish."
+    }
+   ]
+  },
+  {
+   "slug": "soffit-panels",
+   "order": 3,
+   "nav": "Soffit Panels",
+   "name": "Soffit Panels",
+   "short": "Clean, durable exterior ceilings",
+   "seoTitle": "Soffit Panels in Sangli | Exterior Ceiling Panels by Flexibond",
+   "seoDescription": "Weather-resistant, lightweight, low-maintenance soffit panels for balconies, porches and roof overhangs. Available in Sangli at Square Foot Innovations.",
+   "kicker": "Flexibond exterior ceiling panels",
+   "h1": "Soffit Panels",
+   "h1Em": "for exteriors",
+   "intro": "Soffit panels finish the underside of balconies, porches and roof overhangs. They give exterior ceilings a clean, durable and premium look — often in warm wood tones paired with downlights.",
+   "brand": "flexibond",
+   "tags": [
+    "exterior"
+   ],
+   "hero": {
+    "src": "/assets/img/soffit-panels-porch.webp",
+    "w": 560,
+    "h": 730,
+    "alt": "Wood-finish soffit panels on a porch ceiling with recessed lights"
+   },
+   "gallery": [
+    {
+     "src": "/assets/img/premium-facade-soffit.webp",
+     "w": 540,
+     "h": 475,
+     "alt": "Cantilevered roof with wooden soffit and downlights"
+    },
+    {
+     "src": "/assets/img/modern-house-cladding.webp",
+     "w": 440,
+     "h": 580,
+     "alt": "House with wood-finish soffit and cladding"
+    },
+    {
+     "src": "/assets/img/architectural-surfaces-range.webp",
+     "w": 1080,
+     "h": 440,
+     "alt": "Range of soffit, WPC, louver and ACP panels"
+    }
+   ],
+   "features": [
+    {
+     "icon": "sun",
+     "title": "Weather resistant",
+     "text": "Made for exposed exterior ceilings through every season."
+    },
+    {
+     "icon": "feather",
+     "title": "Lightweight",
+     "text": "Easy to handle and light on the structure."
+    },
+    {
+     "icon": "gear",
+     "title": "Low maintenance",
+     "text": "Keeps its finish without frequent upkeep."
+    },
+    {
+     "icon": "sparkle",
+     "title": "Premium finish",
+     "text": "A clean, continuous look that frames your facade."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "Flexibond"
+    },
+    {
+     "label": "Use",
+     "value": "Exterior ceilings, overhangs"
+    },
+    {
+     "label": "Finish",
+     "value": "Wood-grain & solid tones"
+    },
+    {
+     "label": "Lighting",
+     "value": "Compatible with recessed downlights"
+    }
+   ],
+   "specNote": "Ask us for current profiles and shade options.",
+   "apps": [
+    "Balconies",
+    "Porches",
+    "Roof overhangs",
+    "Car porches",
+    "Entrance canopies",
+    "Terraces"
+   ],
+   "faq": [
+    {
+     "q": "What is a soffit panel?",
+     "a": "A soffit panel covers the underside of an exterior overhang — such as a balcony, porch or roof edge — to give it a clean, finished ceiling."
+    },
+    {
+     "q": "Are soffit panels suitable for Sangli weather?",
+     "a": "Yes. Flexibond soffit panels are weather resistant and low maintenance, designed for exposed exterior use."
+    },
+    {
+     "q": "Can I fit lights in soffit panels?",
+     "a": "Yes. Recessed downlights are commonly fitted into soffit ceilings, as seen in many of our project photos."
+    }
+   ]
+  },
+  {
+   "slug": "wpc-doors-frames",
+   "order": 4,
+   "nav": "WPC Doors & Frames",
+   "name": "WPC Doors & PVC Frames",
+   "short": "Water-proof, termite-proof doors",
+   "seoTitle": "WPC Doors & PVC Door Frames in Sangli | Waterproof, Termite-proof",
+   "seoDescription": "WPC solid doors and PVC/WPC frames in Sangli — 100% water and moisture proof, termite and borer proof, fire retardant. Ideal for bathrooms and wet areas. Square Foot Innovations.",
+   "kicker": "The perfect wood substitute",
+   "h1": "WPC Doors",
+   "h1Em": "& PVC frames",
+   "intro": "WPC solid doors look and feel like wood, without wood’s problems. They do not absorb water, attract termites, swell or crack — which makes them ideal for bathrooms, kitchens and other wet areas, as well as homes and offices.",
+   "brand": "flexibond",
+   "tags": [
+    "interior",
+    "wet"
+   ],
+   "hero": {
+    "src": "/assets/img/wpc-solid-door.webp",
+    "w": 520,
+    "h": 760,
+    "alt": "Walnut-finish WPC solid door with arched panel design"
+   },
+   "gallery": [
+    {
+     "src": "/assets/img/wpc-doors-range.webp",
+     "w": 690,
+     "h": 570,
+     "alt": "Range of WPC doors in grey and wood finishes"
+    },
+    {
+     "src": "/assets/img/wpc-door-interior.webp",
+     "w": 520,
+     "h": 730,
+     "alt": "Light oak WPC door in a modern home interior"
+    },
+    {
+     "src": "/assets/img/architectural-surfaces-range.webp",
+     "w": 1080,
+     "h": 440,
+     "alt": "Flexibond panels and surfaces"
+    }
+   ],
+   "features": [
+    {
+     "icon": "drop",
+     "title": "100% water & moisture proof",
+     "text": "Ideal for bathrooms and wet areas."
+    },
+    {
+     "icon": "bug",
+     "title": "Termite & borer proof",
+     "text": "No pest damage, year after year."
+    },
+    {
+     "icon": "shield",
+     "title": "No shrinking or swelling",
+     "text": "Will not warp or crack with changing weather."
+    },
+    {
+     "icon": "flame",
+     "title": "Fire retardant",
+     "text": "Adds a layer of safety to your home."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "Flexibond"
+    },
+    {
+     "label": "Products",
+     "value": "WPC solid doors, PVC/WPC frames"
+    },
+    {
+     "label": "Frame fitting",
+     "value": "During brickwork or after plaster"
+    },
+    {
+     "label": "Finishes",
+     "value": "Premium wood-grain & solid colours"
+    },
+    {
+     "label": "Sustainability",
+     "value": "Eco-friendly & recyclable"
+    }
+   ],
+   "specNote": "Ask us for current designs, sizes and finishes.",
+   "apps": [
+    "Bathrooms & wet areas",
+    "Bedrooms",
+    "Kitchens",
+    "Offices",
+    "Commercial spaces",
+    "Rental properties"
+   ],
+   "faq": [
+    {
+     "q": "Are WPC doors waterproof?",
+     "a": "Yes. WPC solid doors are 100% water and moisture proof, which is why they are a popular choice for bathrooms and wet areas."
+    },
+    {
+     "q": "Do WPC doors get termites?",
+     "a": "No. WPC doors and frames are termite and borer proof."
+    },
+    {
+     "q": "When are PVC/WPC frames installed?",
+     "a": "Frames can be fitted during brickwork or after plastering, so they suit both new construction and renovation."
+    },
+    {
+     "q": "Will WPC doors swell or crack?",
+     "a": "No. Unlike timber, WPC doors do not shrink, swell or crack with moisture and seasonal changes."
+    }
+   ]
+  },
+  {
+   "slug": "wpc-pvc-foam-boards",
+   "order": 5,
+   "nav": "WPC / PVC Boards",
+   "name": "WPC / PVC Foam Boards",
+   "short": "One board, endless applications",
+   "seoTitle": "PVC & WPC Foam Boards in Sangli | 8×4 ft, 5–35 mm",
+   "seoDescription": "PVC and WPC foam boards in Sangli for modular kitchens, wardrobes, false ceilings, partitions and signage. 8×4 ft sheets, 5–35 mm thick. Cuts, routes and laminates like wood.",
+   "kicker": "One board. Endless applications.",
+   "h1": "WPC / PVC",
+   "h1Em": "foam boards",
+   "intro": "PVC and WPC foam boards are a modern alternative to plywood and MDF. They cut, route and laminate like wood, but resist water and termites — perfect for kitchens, wardrobes and any space where moisture is a concern.",
+   "brand": "flexibond",
+   "tags": [
+    "interior",
+    "wet",
+    "commercial"
+   ],
+   "hero": {
+    "src": "/assets/img/pvc-wpc-foam-board.webp",
+    "w": 550,
+    "h": 750,
+    "alt": "Stack of white PVC WPC foam boards"
+   },
+   "gallery": [
+    {
+     "src": "/assets/img/architectural-surfaces-range.webp",
+     "w": 1080,
+     "h": 440,
+     "alt": "WPC and PVC panels alongside louvers and ACP"
+    },
+    {
+     "src": "/assets/img/wpc-doors-range.webp",
+     "w": 690,
+     "h": 570,
+     "alt": "WPC doors and foam boards"
+    },
+    {
+     "src": "/assets/img/materials-collection.webp",
+     "w": 980,
+     "h": 770,
+     "alt": "Collection of architectural surface materials"
+    }
+   ],
+   "features": [
+    {
+     "icon": "tool",
+     "title": "Works like wood",
+     "text": "Cut, route and laminate with standard carpentry tools."
+    },
+    {
+     "icon": "drop",
+     "title": "Water resistant",
+     "text": "A reliable choice for kitchens, bathrooms and utility areas."
+    },
+    {
+     "icon": "bug",
+     "title": "Termite proof",
+     "text": "No pest damage to cabinetry and furniture."
+    },
+    {
+     "icon": "ruler",
+     "title": "Big sizes, many thicknesses",
+     "text": "8 × 4 ft sheets from 5 mm to 35 mm thick."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "Flexibond"
+    },
+    {
+     "label": "Sheet size",
+     "value": "8 × 4 ft"
+    },
+    {
+     "label": "Thickness",
+     "value": "5 – 35 mm"
+    },
+    {
+     "label": "Workability",
+     "value": "Cuts, routes & laminates like wood"
+    },
+    {
+     "label": "Sustainability",
+     "value": "Eco-friendly & recyclable"
+    }
+   ],
+   "specNote": "Thickness availability may vary. Ask us for current stock.",
+   "apps": [
+    "Modular kitchens",
+    "Furniture & wardrobes",
+    "False ceilings",
+    "Wall cladding & partitions",
+    "Signage & display panels",
+    "Bathroom vanities"
+   ],
+   "faq": [
+    {
+     "q": "What sizes do PVC/WPC foam boards come in?",
+     "a": "Boards are 8 × 4 ft, in thicknesses from 5 mm to 35 mm."
+    },
+    {
+     "q": "Can foam boards replace plywood in kitchens?",
+     "a": "Yes. WPC/PVC foam boards are widely used for modular kitchens and wardrobes because they resist water and termites, and they cut, route and laminate like wood."
+    },
+    {
+     "q": "Can I laminate a WPC board?",
+     "a": "Yes. WPC and PVC foam boards accept laminates just like wood-based boards."
+    }
+   ]
+  },
+  {
+   "slug": "tiles",
+   "order": 6,
+   "nav": "Seron Tiles",
+   "name": "Seron Granito Tiles",
+   "short": "Marble looks and ribbed textures, large format",
+   "seoTitle": "Seron Granito Tiles in Sangli | Marble-look & Ribbed Tiles",
+   "seoDescription": "Seron Granito tiles in Sangli at Square Foot Innovations — Kingstone White Paper Matt marble-look tiles in 600 × 1200 mm and ribbed textured finishes. See them at our College Corner showroom.",
+   "kicker": "Large-format & textured tiles",
+   "h1": "Seron Granito",
+   "h1Em": "marble, reinvented",
+   "intro": "Seron Granito tiles bring the calm of natural marble to floors and walls — soft veining in a low-glare Paper Matt finish, large 600 × 1200 mm formats with fewer joints, and ribbed surfaces that add texture you can feel.",
+   "brand": "seron",
+   "tags": [
+    "interior",
+    "wet",
+    "commercial"
+   ],
+   "hero": {
+    "src": "/assets/img/seron-marble-tile.webp",
+    "w": 486,
+    "h": 664,
+    "alt": "Seron Granito Paper Matt marble-look tile, 600 × 1200 mm"
+   },
+   "gallery": [
+    {
+     "src": "/assets/img/seron-kingstone-white.webp",
+     "w": 720,
+     "h": 883,
+     "alt": "Seron Kingstone White Paper Matt tile, 600 × 1200 mm, on display"
+    },
+    {
+     "src": "/assets/img/seron-showroom-display.webp",
+     "w": 720,
+     "h": 844,
+     "alt": "Seron Granito tile displays at the Square Foot Innovations showroom in Sangli"
+    },
+    {
+     "src": "/assets/img/seron-ribbed-tile.webp",
+     "w": 486,
+     "h": 664,
+     "alt": "Seron ribbed textured wall tile"
+    }
+   ],
+   "features": [
+    {
+     "icon": "sparkle",
+     "title": "Natural movement",
+     "text": "Marble-inspired veining with a soft, low-sheen look."
+    },
+    {
+     "icon": "texture",
+     "title": "Ribbed finish",
+     "text": "Sculpted, linear relief for walls that feel different."
+    },
+    {
+     "icon": "ruler",
+     "title": "Large format",
+     "text": "600 × 1200 mm slabs for fewer joints and a calmer look."
+    },
+    {
+     "icon": "pin",
+     "title": "See it in Sangli",
+     "text": "Full-size displays at our College Corner showroom."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "Seron Granito"
+    },
+    {
+     "label": "Featured design",
+     "value": "Kingstone White"
+    },
+    {
+     "label": "Featured finish",
+     "value": "Paper Matt Collection"
+    },
+    {
+     "label": "Featured size",
+     "value": "600 × 1200 mm"
+    },
+    {
+     "label": "Textures",
+     "value": "Marble look · Ribbed"
+    }
+   ],
+   "specNote": "The range is updated regularly. Visit the showroom or WhatsApp us for current designs.",
+   "apps": [
+    "Living room floors",
+    "Feature walls",
+    "Bathrooms",
+    "Kitchens",
+    "Commercial lobbies",
+    "Showrooms & retail"
+   ],
+   "faq": [
+    {
+     "q": "Where can I see Seron Granito tiles in Sangli?",
+     "a": "Seron Granito tiles are on display at Square Foot Innovations, F-10, 3rd Floor, Skyview Tower, College Corner, Sangli."
+    },
+    {
+     "q": "What is a Paper Matt tile finish?",
+     "a": "Paper Matt is a soft, low-sheen matt finish that shows the natural movement of the marble design without glare."
+    },
+    {
+     "q": "What size are the Seron tiles on display?",
+     "a": "Our featured Seron tiles are large-format 600 × 1200 mm, along with ribbed textured wall tiles."
+    }
+   ]
+  }
+ ],
+ "spaces": [
+  {
+   "order": 1,
+   "name": "Facade & exterior",
+   "icon": "sun",
+   "image": {
+    "src": "/assets/img/modern-house-cladding.webp",
+    "w": 440,
+    "h": 580,
+    "alt": "Modern house with ACP and wood-finish cladding"
+   },
+   "note": "Sleek cladding, warm wood rhythm and finished overhangs.",
+   "items": [
+    {
+     "product": "acp-sheets",
+     "why": "Sleek, weather-ready cladding in 3, 4 or 6 mm"
+    },
+    {
+     "product": "louvers",
+     "why": "Warm wood-look slats for facade accents"
+    },
+    {
+     "product": "soffit-panels",
+     "why": "Clean, durable finish under overhangs"
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "name": "Living room",
+   "icon": "texture",
+   "image": {
+    "src": "/assets/img/walnut-slatted-louver-room.webp",
+    "w": 634,
+    "h": 1140,
+    "alt": "Living room with a walnut slatted louver wall"
+   },
+   "note": "A feature wall, calm floors and doors that last.",
+   "items": [
+    {
+     "product": "louvers",
+     "why": "Slatted TV and feature walls, e.g. Walnut FBL 101"
+    },
+    {
+     "product": "tiles",
+     "why": "Large-format marble-look floors"
+    },
+    {
+     "product": "wpc-doors-frames",
+     "why": "Wood-look doors that never swell or crack"
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "name": "Kitchen & wardrobes",
+   "icon": "layers",
+   "image": {
+    "src": "/assets/img/pvc-wpc-foam-board.webp",
+    "w": 550,
+    "h": 750,
+    "alt": "White PVC/WPC foam boards"
+   },
+   "note": "Carcasses that shrug off water and termites.",
+   "items": [
+    {
+     "product": "wpc-pvc-foam-boards",
+     "why": "Water- and termite-resistant boards, 5–35 mm"
+    },
+    {
+     "product": "tiles",
+     "why": "Easy-clean marble-look walls and floors"
+    },
+    {
+     "product": "louvers",
+     "why": "Slatted panels for open shelving and accents"
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "name": "Bathroom",
+   "icon": "drop",
+   "image": {
+    "src": "/assets/img/seron-ribbed-tile.webp",
+    "w": 486,
+    "h": 664,
+    "alt": "Ribbed textured tile wall"
+   },
+   "note": "Wet-area materials that stay put.",
+   "items": [
+    {
+     "product": "wpc-doors-frames",
+     "why": "100% water-proof doors and frames"
+    },
+    {
+     "product": "tiles",
+     "why": "Ribbed and Paper Matt tiles for walls"
+    },
+    {
+     "product": "wpc-pvc-foam-boards",
+     "why": "Vanity units that resist moisture"
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "name": "Ceilings",
+   "icon": "layers",
+   "image": {
+    "src": "/assets/img/soffit-panels-porch.webp",
+    "w": 560,
+    "h": 730,
+    "alt": "Wood-finish soffit ceiling with downlights"
+   },
+   "note": "Finished ceilings, indoors and out.",
+   "items": [
+    {
+     "product": "soffit-panels",
+     "why": "Exterior ceilings for porches and balconies"
+    },
+    {
+     "product": "louvers",
+     "why": "Slatted ceilings with depth"
+    },
+    {
+     "product": "wpc-pvc-foam-boards",
+     "why": "Light boards for false ceilings"
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "name": "Shop & office",
+   "icon": "pin",
+   "image": {
+    "src": "/assets/img/acp-sheet-cladding.webp",
+    "w": 520,
+    "h": 730,
+    "alt": "Grey ACP cladding on a commercial exterior"
+   },
+   "note": "Storefronts and interiors that look sharp.",
+   "items": [
+    {
+     "product": "acp-sheets",
+     "why": "Shopfronts, signage and branding panels"
+    },
+    {
+     "product": "louvers",
+     "why": "Reception and signage walls"
+    },
+    {
+     "product": "wpc-pvc-foam-boards",
+     "why": "Display panels and fit-outs"
+    },
+    {
+     "product": "wpc-doors-frames",
+     "why": "Durable office doors"
+    }
+   ]
+  }
+ ],
+ "careers": {
+  "whatsapp": "919511911711",
+  "applyEmail": ""
+ },
+ "jobs": [
+  {
+   "id": "interior-designer",
+   "title": "Interior Designer",
+   "team": "Neo Design · Associate",
+   "department": "Interiors & 3D",
+   "type": "FULL_TIME",
+   "location": "Sangli, Maharashtra",
+   "experience": "1–4 years",
+   "salary": "",
+   "posted": "2026-12-01",
+   "validThrough": "2027-01-31",
+   "summary": "Design homes, offices and retail interiors with our associate studio Neo Design, and specify the surfaces our clients see in the showroom.",
+   "responsibilities": [
+    "Meet clients, take briefs and measure sites",
+    "Prepare layouts, concepts and material boards",
+    "Coordinate with the showroom on finishes and quantities"
+   ],
+   "requirements": [
+    "Degree or diploma in interior design",
+    "Working knowledge of AutoCAD and SketchUp",
+    "A portfolio of completed or academic projects"
+   ],
+   "active": true
+  },
+  {
+   "id": "3d-visualiser",
+   "title": "3D Visualiser",
+   "team": "Neo Design · Associate",
+   "department": "Interiors & 3D",
+   "type": "FULL_TIME",
+   "location": "Sangli, Maharashtra",
+   "experience": "1–3 years",
+   "salary": "",
+   "posted": "2026-11-28",
+   "validThrough": "2027-01-31",
+   "summary": "Turn interior and facade designs into realistic renders and walkthroughs so clients can see materials before they're installed.",
+   "responsibilities": [
+    "Model interiors and exteriors from drawings",
+    "Create photoreal renders with accurate materials and lighting",
+    "Produce short walkthrough videos for clients and social media"
+   ],
+   "requirements": [
+    "3ds Max with V-Ray or Corona, or similar tools",
+    "Strong eye for lighting, texture and composition",
+    "Portfolio of renders"
+   ],
+   "active": true
+  },
+  {
+   "id": "showroom-sales-executive",
+   "title": "Showroom Sales Executive",
+   "department": "Sales",
+   "type": "FULL_TIME",
+   "location": "Sangli, Maharashtra",
+   "experience": "1–3 years",
+   "salary": "",
+   "posted": "2026-12-01",
+   "validThrough": "2027-01-31",
+   "summary": "Welcome walk-in customers, architects and contractors at our College Corner showroom and help them choose the right surfaces for their project.",
+   "responsibilities": [
+    "Explain ACP sheets, louvers, WPC doors, foam boards and Seron tiles to customers",
+    "Prepare quotations and follow up on enquiries",
+    "Keep samples and display areas up to date"
+   ],
+   "requirements": [
+    "Experience in building materials, tiles, plywood or interiors retail preferred",
+    "Good communication in Marathi, Hindi and English",
+    "Based in or near Sangli–Miraj"
+   ],
+   "active": true,
+   "team": ""
+  },
+  {
+   "id": "site-coordinator",
+   "title": "Site Coordinator",
+   "department": "Operations",
+   "type": "FULL_TIME",
+   "location": "Sangli, Maharashtra",
+   "experience": "2+ years",
+   "salary": "",
+   "posted": "2026-11-25",
+   "validThrough": "2027-01-31",
+   "summary": "Coordinate measurements, deliveries and installation teams for facade, ceiling and interior projects across Sangli district.",
+   "responsibilities": [
+    "Take site measurements and share material estimates",
+    "Schedule deliveries and installation crews",
+    "Report progress and quality checks to the office"
+   ],
+   "requirements": [
+    "Experience with ACP, cladding, false ceiling or interior fit-out work",
+    "Two-wheeler and valid driving licence"
+   ],
+   "active": true,
+   "team": ""
+  },
+  {
+   "id": "social-media-intern",
+   "title": "Social Media & Design Intern",
+   "department": "Marketing",
+   "type": "INTERN",
+   "location": "Sangli, Maharashtra",
+   "experience": "Freshers welcome",
+   "salary": "",
+   "posted": "2026-11-18",
+   "validThrough": "2027-01-15",
+   "summary": "Help create posts, reels and product photography for our Instagram and website.",
+   "responsibilities": [
+    "Shoot product and project photos and short videos",
+    "Design posts in our brand style"
+   ],
+   "requirements": [
+    "Portfolio of social posts or reels",
+    "Comfortable with Canva, Photoshop or similar tools"
+   ],
+   "active": true,
+   "team": ""
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-12-01",
+   "tag": "Associate",
+   "title": "Interiors & 3D with Neo Design",
+   "text": "Neo Design, an interior design and 3D visualisation studio, is now associated with Square Foot Innovations — so clients can plan spaces and pick surfaces in one place.",
+   "link": "/interiors/"
+  },
+  {
+   "date": "2026-11-25",
+   "tag": "Hiring",
+   "title": "We're growing the team",
+   "text": "We're hiring across showroom sales, site coordination, marketing, and interior design & 3D roles with our associate Neo Design."
+  },
+  {
+   "date": "2026-11-10",
+   "tag": "Team",
+   "title": "Learn surfaces, hands-on",
+   "text": "Everyone who joins is trained on ACP, louvers, WPC, foam boards and tiles — how they're made, where they work and how they're installed."
+  }
+ ],
+ "icons": [
+  "arrow",
+  "bug",
+  "chat",
+  "clock",
+  "drop",
+  "feather",
+  "flame",
+  "gear",
+  "layers",
+  "leaf",
+  "mail",
+  "phone",
+  "pin",
+  "ruler",
+  "shield",
+  "sparkle",
+  "sun",
+  "texture",
+  "tool"
+ ]
+}

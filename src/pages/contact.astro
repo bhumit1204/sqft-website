@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { getContent } from '../lib/content.js';
+import { ic, ARROW, WA_SVG, tel, wa, crumbsLd } from '../lib/util.js';
+const c = await getContent();
+const s = c.settings;
+const site = String(Astro.site).replace(/\/$/, '');
+const mapQ = encodeURIComponent(`${s.street}, ${s.city}, ${s.region}`);
+---
+<Base title={`Contact ${s.name} | Showroom in ${s.city}`}
+  description={`Visit ${s.name} at ${s.street}, ${s.city}. Call ${s.phones.join(' / ')} or WhatsApp us for ${c.products.slice(0, 3).map((p) => p.nav).join(', ')}, tiles and interiors.`}
+  path="/contact/" active="contact" solid lds={[crumbsLd([['Home', '/'], ['Contact', '/contact/']], site)]}>
+<main id="main">
+<section class="phero" style="padding-bottom:30px"><div class="wrap">
+ <Crumbs items={[['Home', '/'], ['Contact', '/contact/']]} />
+ <p class="eyebrow" style="margin-top:22px">Contact</p>
+ <h1>Come see it. <em>Touch it.</em></h1>
+ <p class="lead">Visit the showroom, or tell us what you’re building — we’ll suggest the right material and share a quote.</p>
+</div></section>
+<section class="sec" style="padding-top:30px"><div class="wrap contact-grid">
+ <div class="info-list rv">
+  <div class="ci"><Fragment set:html={ic('pin')} /><div><small>Showroom</small><p class="ci-main">{s.street},<br>{s.city}, {s.region} {s.pin}</p><a class="link" href={s.mapsUrl} target="_blank" rel="noopener">Get directions <Fragment set:html={ARROW} /></a></div></div>
+  <div class="ci"><Fragment set:html={ic('phone')} /><div><small>{s.phones.length > 1 ? 'Call us · either number' : 'Call us'}</small><div class="nums">{s.phones.map((p) => <a href={tel(p)}><Fragment set:html={ic('phone')} />{p}</a>)}</div></div></div>
+  <a class="ci ci-wa" href={wa(s.whatsapp, `Hello ${s.name}, I have an enquiry.`)} target="_blank" rel="noopener"><Fragment set:html={WA_SVG} /><div><small>WhatsApp</small><span class="ci-main">{s.phones[0]}</span><span class="ci-sub">Usually the quickest way to reach us</span></div><Fragment set:html={ARROW} /></a>
+  {s.email && <div class="ci"><Fragment set:html={ic('mail')} /><div><small>Email</small><a class="ci-main" href={'mailto:' + s.email}>{s.email}</a></div></div>}
+ </div>
+ <form class="form rv d1" data-wa={s.whatsapp}>
+  <h2 style="font-size:1.8rem;margin:0">Send an enquiry</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin-top:-6px">Opens WhatsApp with your details filled in.</p>
+  <div class="row"><label>Name<input name="Name" required autocomplete="name"></label><label>Phone<input name="Phone" type="tel" inputmode="tel" required autocomplete="tel"></label></div>
+  <div class="row"><label>Interested in<select name="Interested in"><option>Not sure yet</option>{c.products.map((p) => <option>{p.name}</option>)}<option>Interior design / 3D</option></select></label>
+   <label>I am a<select name="I am a"><option>Homeowner</option><option>Architect / Designer</option><option>Contractor / Builder</option><option>Business owner</option></select></label></div>
+  <label>Project details<textarea name="Details" rows="4" placeholder="Area, size, quantity, location…"></textarea></label>
+  <button class="btn btn-gold" type="submit">Send on WhatsApp <Fragment set:html={ARROW} /></button>
+ </form>
+</div>
+<div class="wrap"><div class="map rv"><iframe title={`Map to ${s.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${mapQ}&output=embed`}></iframe></div></div>
+</section>
+</main>
+</Base>

@@ -1,0 +1,15 @@
+{
+  "name": "sqft-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.18.0",
+    "astro": "^7.5.3"
+  },
+  "engines": { "node": ">=22.21" }
+}

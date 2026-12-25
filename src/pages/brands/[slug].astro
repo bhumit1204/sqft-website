@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Img from '../../components/Img.astro';
+import Card from '../../components/Card.astro';
+import Rail from '../../components/Rail.astro';
+import Feat from '../../components/Feat.astro';
+import Cta from '../../components/Cta.astro';
+import { getContent } from '../../lib/content.js';
+import { ARROW, wa, productUrl, brandUrl, crumbsLd } from '../../lib/util.js';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return c.brands.map((b) => ({ params: { slug: b.slug } }));
+}
+const c = await getContent();
+const s = c.settings;
+const site = String(Astro.site).replace(/\/$/, '');
+const b = c.brands.find((x) => x.slug === Astro.params.slug);
+const path = brandUrl(b.slug);
+const prods = c.products.filter((p) => p.brand === b.slug);
+const f = b.featured;
+---
+<Base title={b.seoTitle || `${b.name} Channel Partner in ${s.city} | ${s.name}`} description={b.seoDescription || b.intro} path={path} active="brands" preload={b.hero?.src}
+  lds={[crumbsLd([['Home', '/'], ['Brands', '/brands/'], [b.name, path]], site), { '@context': 'https://schema.org', '@type': 'Brand', name: b.name, slogan: b.tagline, logo: new URL(b.logo.src, site).href }]}>
+<main id="main">
+<section class="phero">
+ <div class="wrap phero-grid">
+  <div>
+   <Crumbs items={[['Home', '/'], ['Brands', '/brands/'], [b.name, path]]} />
+   <div style="margin-top:22px;height:56px"><img src={b.logo.src} alt={b.logo.alt || b.name + ' logo'} width={b.logo.w} height={b.logo.h} style="height:100%;width:auto"></div>
+   <p class="eyebrow" style="margin-top:16px">Authorised channel partner · {s.city}</p>
+   <h1>{b.h1} <em>{b.h1Em}</em></h1>
+   <p class="lead">{b.intro}</p>
+   <div class="hero-actions"><a class="btn btn-gold" href="#range">See the range <Fragment set:html={ARROW} /></a><a class="btn btn-line" href={wa(s.whatsapp, `Hello, I would like to know more about ${b.name} products.`)} target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+  </div>
+  <figure class="img-rv"><Img img={b.hero} eager /></figure>
+ </div>
+</section>
+{b.points.length > 0 && <section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Why {b.name}</span><h2>Built to <em>perform.</em></h2></div><Feat items={b.points} /></div></section>}
+{f && f.title && <section class="sec tight"><div class="wrap split">
+ <div class="rv"><span class="eyebrow">{f.eyebrow}</span><h2>{f.title} <em>{f.titleEm}</em></h2><p class="lead">{f.text}</p>{f.product && <a class="link" style="margin-top:18px" href={productUrl(f.product)}>{f.linkText || 'Learn more'} <Fragment set:html={ARROW} /></a>}</div>
+ {f.swatches && f.swatches.length > 0
+   ? <div class="swatches rv d1">{f.swatches.map((w) => <div class="swatch" style={`background:linear-gradient(135deg,${w.from},${w.to});${w.darkText ? 'color:#16261f' : ''}`}>{w.name}</div>)}</div>
+   : f.image && <figure class="img-rv" style="border-radius:var(--r);overflow:hidden;aspect-ratio:1.1"><Img img={f.image} /></figure>}
+</div></section>}
+<section class="sec bg-cream" id="range"><div class="wrap"><div class="rv"><span class="eyebrow">{b.name} at sqft</span><h2>The <em>range.</em></h2></div>
+ <div style="margin-top:24px">{prods.length > 1 ? <Rail>{prods.map((p, i) => <Card p={p} i={i} brands={c.brands} />)}</Rail> : prods.length === 1 && <div style="max-width:420px"><Card p={prods[0]} brands={c.brands} /></div>}</div>
+</div></section>
+<Cta title={`See ${b.name}`} em="in person." />
+</main>
+</Base>

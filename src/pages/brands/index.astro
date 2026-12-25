@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import AssocCard from '../../components/AssocCard.astro';
+import Cta from '../../components/Cta.astro';
+import { getContent } from '../../lib/content.js';
+import { crumbsLd } from '../../lib/util.js';
+const c = await getContent();
+const s = c.settings;
+const site = String(Astro.site).replace(/\/$/, '');
+const names = c.brands.map((b) => b.name).join(' and ');
+---
+<Base title={`Channel Partners | ${c.brands.map((b) => b.name).join(' & ')} in ${s.city} — ${s.name}`}
+  description={`${s.name} is the channel partner for ${names} in ${s.city}, with interiors and 3D by associate ${s.associate.name}.`}
+  path="/brands/" active="brands" lds={[crumbsLd([['Home', '/'], ['Brands', '/brands/']], site)]}>
+<main id="main">
+<section class="phero"><div class="wrap">
+ <Crumbs items={[['Home', '/'], ['Brands', '/brands/']]} />
+ <p class="eyebrow" style="margin-top:22px">Channel partners &amp; associates</p>
+ <h1>Our channel <em>partners.</em></h1>
+ <p class="lead">We are the {s.city} channel partner for {names}. Each brand has its own page with the products we carry, how they perform and where to see them.</p>
+</div></section>
+<section class="sec" style="padding-top:30px"><div class="wrap"><div class="brands">{c.brands.map((b, i) => <BrandCard b={b} i={i} products={c.products} />)}<AssocCard a={s.associate} i={c.brands.length} /></div></div></section>
+<Cta />
+</main>
+</Base>

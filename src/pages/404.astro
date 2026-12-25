@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { ARROW } from '../lib/util.js';
+---
+<Base title="Page not found | Square Foot Innovations" description="This page could not be found." path="/404.html" robots="noindex" solid>
+<main id="main"><section class="phero" style="min-height:70vh;display:flex;align-items:center"><div class="wrap"><p class="eyebrow">404</p><h1>This square foot is <em>empty.</em></h1><p class="lead">The page you’re looking for has moved or doesn’t exist.</p><div class="hero-actions"><a class="btn btn-gold" href="/">Back to home <Fragment set:html={ARROW} /></a><a class="btn btn-line" href="/products/">Browse products</a></div></div></section></main>
+</Base>

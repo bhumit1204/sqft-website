@@ -1,0 +1,18 @@
+{
+  "name": "sqft-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "import-seed": "sanity dataset import seed/seed.tar.gz production --replace"
+  },
+  "dependencies": {
+    "@sanity/vision": "^7.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.1.15"
+  }
+}

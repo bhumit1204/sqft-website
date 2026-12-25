@@ -1,0 +1,14 @@
+---
+import { getContent } from '../lib/content.js';
+import { ARROW, tel, wa } from '../lib/util.js';
+const { title = 'Let’s find the right surface', em = 'for your space.', text = 'Visit our Sangli showroom to see and touch every finish, or send your requirement on WhatsApp.' } = Astro.props;
+const { settings: s } = await getContent();
+---
+<section class="sec"><div class="wrap"><div class="cta rv">
+ <div><span class="eyebrow">Talk to us</span><h2>{title} <em>{em}</em></h2><p>{text}</p></div>
+ <div class="acts">
+  <a class="btn btn-gold" href={wa(s.whatsapp)} target="_blank" rel="noopener">WhatsApp {s.phones[0]} <Fragment set:html={ARROW} /></a>
+  {s.phones[1] && <a class="btn btn-line" href={tel(s.phones[1])}>Call {s.phones[1]} <Fragment set:html={ARROW} /></a>}
+  <a class="btn btn-line" href={s.mapsUrl} target="_blank" rel="noopener">Get directions <Fragment set:html={ARROW} /></a>
+ </div>
+</div></div></section>

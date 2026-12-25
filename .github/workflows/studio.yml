@@ -1,0 +1,48 @@
+# Deploys the admin panel (Sanity Studio) to https://sqft.sanity.studio
+# and can load the starter content into Sanity.
+#
+# One-time setup in GitHub → Settings → Secrets and variables → Actions:
+#   Variables tab → New variable:  SANITY_STUDIO_PROJECT_ID = <your Sanity project ID>
+#   Secrets tab   → New secret:    SANITY_AUTH_TOKEN        = <a Sanity token with Editor rights>
+name: Admin panel (Sanity Studio)
+
+on:
+  push:
+    branches: [main]
+    paths: ['studio/**']
+  workflow_dispatch:
+    inputs:
+      import_seed:
+        description: 'Load the starter content into Sanity (replaces documents with the same IDs). Run this once, first time only.'
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    env:
+      SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+      SANITY_STUDIO_PROJECT_ID: ${{ vars.SANITY_STUDIO_PROJECT_ID }}
+    steps:
+      - name: Check setup
+        run: |
+          if [ -z "$SANITY_STUDIO_PROJECT_ID" ] || [ -z "$SANITY_AUTH_TOKEN" ]; then
+            echo "::error::Add the SANITY_STUDIO_PROJECT_ID variable and SANITY_AUTH_TOKEN secret first (see the top of this file)."
+            exit 1
+          fi
+        working-directory: .
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - name: Load starter content
+        if: ${{ inputs.import_seed }}
+        run: npx sanity dataset import seed/seed.tar.gz production --replace
+      - name: Deploy admin panel
+        run: npx sanity deploy

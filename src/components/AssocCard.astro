@@ -1,0 +1,9 @@
+---
+import { ARROW } from '../lib/util.js';
+const { a, i = 2 } = Astro.props;
+---
+<a class={`brand assoc rv d${i}`} href="/interiors/">
+ <span class="badge">Associate</span><h3>{a.name}</h3><p>{a.text}</p>
+ <div class="prods">{(a.tags || []).map((t) => <span>{t}</span>)}</div>
+ <span class="link" style="color:var(--gold-2)">Interiors &amp; 3D <Fragment set:html={ARROW} /></span>
+</a>

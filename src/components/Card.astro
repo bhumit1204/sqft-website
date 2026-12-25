@@ -1,0 +1,11 @@
+---
+import Img from './Img.astro';
+import { ic, productUrl } from '../lib/util.js';
+const { p, i = 0, brands } = Astro.props;
+const brand = brands.find((b) => b.slug === p.brand);
+---
+<a class={`card rv d${i % 3}`} href={productUrl(p.slug)} data-tilt data-tags={[p.brand, ...p.tags].join(' ')}>
+ <Img img={p.hero} />
+ {brand && <span class="tag">{brand.name}</span>}
+ <div class="in"><h3>{p.name}</h3><p>{p.short}.</p><span class="link">Explore <Fragment set:html={ic('arrow')} /></span></div>
+</a>

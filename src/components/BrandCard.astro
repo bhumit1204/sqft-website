@@ -1,0 +1,12 @@
+---
+import { ARROW, brandUrl, firstSentence } from '../lib/util.js';
+const { b, i = 0, products } = Astro.props;
+const mine = products.filter((p) => p.brand === b.slug);
+---
+<a class={`brand rv d${i}`} href={brandUrl(b.slug)}>
+ <span class="badge">Channel partner</span>
+ <div class="lg"><img src={b.logo.src} alt={b.logo.alt || b.name + ' logo'} width={b.logo.w} height={b.logo.h} loading="lazy"></div>
+ <p>{firstSentence(b.intro)}</p>
+ <div class="prods">{mine.map((p) => <span>{p.nav}</span>)}</div>
+ <span class="link">View brand <Fragment set:html={ARROW} /></span>
+</a>

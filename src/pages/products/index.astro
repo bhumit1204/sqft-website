@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Card from '../../components/Card.astro';
+import Cta from '../../components/Cta.astro';
+import { getContent } from '../../lib/content.js';
+import { productUrl, crumbsLd } from '../../lib/util.js';
+const c = await getContent();
+const s = c.settings;
+const site = String(Astro.site).replace(/\/$/, '');
+const path = '/products/';
+const tagNames = { exterior: 'Exterior', interior: 'Interior', wet: 'Wet areas', commercial: 'Commercial' };
+const used = [...new Set(c.products.flatMap((p) => p.tags))].filter((t) => tagNames[t]);
+const chips = [['all', 'All'], ...c.brands.map((b) => [b.slug, b.name.split(' ')[0]]), ...used.map((t) => [t, tagNames[t]])];
+---
+<Base title={`Products | ${c.products.map((p) => p.nav).join(', ')} — ${s.city}`}
+  description={`Browse the ${s.name} range in ${s.city}: ${c.products.map((p) => p.name).join(', ')}.`}
+  path={path} active="products"
+  lds={[crumbsLd([['Home', '/'], ['Products', path]], site), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: c.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site + productUrl(p.slug), name: p.name })) }]}>
+<main id="main">
+<section class="phero"><div class="wrap">
+ <Crumbs items={[['Home', '/'], ['Products', path]]} />
+ <p class="eyebrow" style="margin-top:22px">Our portfolio</p>
+ <h1>Every surface, <em>one showroom.</em></h1>
+ <p class="lead">{c.products.length} product families for facades, ceilings, walls, doors, furniture and floors. Filter by brand or by where you’ll use it.</p>
+</div></section>
+<section class="sec" style="padding-top:30px"><div class="wrap">
+ <div class="filters" data-filter role="group" aria-label="Filter products">{chips.map(([k, n]) => <button class="chip" aria-pressed={k === 'all' ? 'true' : 'false'} data-f={k}>{n}</button>)}</div>
+ <div class="pgrid">{c.products.map((p, i) => <Card p={p} i={i} brands={c.brands} />)}</div>
+</div></section>
+<Cta title="Not sure what fits?" em="Ask us." text="Tell us the space and size, and we’ll suggest the right material and finish." />
+</main>
+</Base>

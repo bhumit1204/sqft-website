@@ -1,0 +1,7 @@
+---
+const { faq = [], cls = 'bg-cream' } = Astro.props;
+---
+{faq.length > 0 && <section class={`sec ${cls}`}><div class="wrap">
+ <div class="center rv"><span class="eyebrow">FAQ</span><h2>Questions, <em>answered.</em></h2></div>
+ <div class="faq rv">{faq.map((f) => <details><summary>{f.q}</summary><div class="a"><p>{f.a}</p></div></details>)}</div>
+</div></section>}

@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Img from '../components/Img.astro';
+import Cta from '../components/Cta.astro';
+import { getContent } from '../lib/content.js';
+import { ARROW, wa, crumbsLd, TYPES, fmtDate } from '../lib/util.js';
+const c = await getContent();
+const s = c.settings;
+const site = String(Astro.site).replace(/\/$/, '');
+const today = new Date().toISOString().slice(0, 10);
+const jobs = c.jobs.filter((j) => j.active !== false && (!j.validThrough || j.validThrough >= today))
+  .sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')));
+const updates = [...c.updates].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 6);
+const groups = ['All', ...new Set(jobs.map((j) => j.team || j.department).filter(Boolean))];
+const isNew = (iso) => iso && (Date.now() - new Date(iso + 'T00:00:00')) / 864e5 < 14;
+const hero = s.photos.careersHero;
+const waNum = c.careers.whatsapp || s.whatsapp;
+const address = { '@type': 'PostalAddress', streetAddress: s.street, addressLocality: s.city, addressRegion: s.region, postalCode: s.pin, addressCountry: 'IN' };
+const jobLd = jobs.map((j) => ({
+  '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title,
+  description: `<p>${j.summary || ''}</p>` + (j.responsibilities?.length ? `<ul>${j.responsibilities.map((x) => `<li>${x}</li>`).join('')}</ul>` : '') + (j.requirements?.length ? `<ul>${j.requirements.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''),
+  datePosted: j.posted, ...(j.validThrough ? { validThrough: j.validThrough + 'T23:59' } : {}), employmentType: j.type || 'FULL_TIME',
+  hiringOrganization: { '@type': 'Organization', name: s.name, sameAs: site + '/', logo: site + '/assets/img/logo-512.png' },
+  identifier: { '@type': 'PropertyValue', name: s.name, value: j.id }, directApply: false,
+  jobLocation: { '@type': 'Place', address },
+}));
+---
+<Base title={`Careers at ${s.name} | Jobs in ${s.city} — Sales, Interiors & 3D`}
+  description={`Join ${s.name} in ${s.city}. Open roles in sales, operations, marketing, and interior design & 3D with our associate ${s.associate.name}. Apply on WhatsApp.`}
+  path="/careers/" active="careers" lds={[crumbsLd([['Home', '/'], ['Careers', '/careers/']], site), ...jobLd]}>
+<main id="main">
+<section class="phero"><div class="wrap phero-grid">
+ <div><Crumbs items={[['Home', '/'], ['Careers', '/careers/']]} />
+  <p class="eyebrow" style="margin-top:22px">Careers · <span id="job-count">{jobs.length}</span> open roles</p>
+  <h1>Build every square foot <em>with us.</em></h1>
+  <p class="lead">Join a {s.city} team working with materials, design and people — across our showroom and our interiors &amp; 3D work with associate {s.associate.name}.</p>
+  <div class="hero-actions"><a class="btn btn-gold" href="#open-roles">See open roles <Fragment set:html={ARROW} /></a><a class="btn btn-line" href="#updates-sec">Team updates</a></div></div>
+ <figure class="img-rv"><Img img={hero} eager /></figure>
+</div></section>
+
+<section class="sec" id="open-roles"><div class="wrap">
+ <div class="rv"><span class="eyebrow">Open roles</span><h2>Current <em>openings.</em></h2><p class="lead" style="margin-bottom:20px">Tap a role for details, then apply in one step on WhatsApp.</p></div>
+ {groups.length > 2 && <div class="filters" id="job-filters" role="group" aria-label="Filter by team">{groups.map((g, i) => <button class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-d={g}>{g}</button>)}</div>}
+ <div class="jobs" id="jobs">
+  {jobs.length === 0 && <div class="empty"><h3 style="margin-bottom:8px">No open roles right now</h3><p>We are always happy to meet good people. Send your CV and we will reach out when something fits.</p><p style="margin-top:18px"><a class="btn btn-gold" href={wa(waNum, `Hello, I would like to share my CV for future openings at ${s.name}.`)} target="_blank" rel="noopener">Share your CV on WhatsApp</a></p></div>}
+  {jobs.map((j) => (
+   <details class="job" id={j.id} data-group={j.team || j.department} data-valid={j.validThrough || ''}>
+    <summary><div><h3>{j.title}</h3><div class="meta">
+     {j.team && <span class="co">{j.team}</span>}{isNew(j.posted) && <span class="new">New</span>}
+     {j.department && <span>{j.department}</span>}<span>{TYPES[j.type] || j.type}</span><span>{j.location || s.city}</span>
+     {j.experience && <span>{j.experience}</span>}{j.salary && <span>{j.salary}</span>}
+    </div></div><span class="plus" aria-hidden="true">+</span></summary>
+    <div class="body"><div><p>{j.summary}</p>
+     {j.responsibilities?.length > 0 && <><h4>What you will do</h4><ul>{j.responsibilities.map((x) => <li>{x}</li>)}</ul></>}
+     {j.requirements?.length > 0 && <><h4>What we are looking for</h4><ul>{j.requirements.map((x) => <li>{x}</li>)}</ul></>}
+    </div>
+    <aside class="apply"><b style="font-family:var(--serif);font-size:1.2rem;color:var(--green);font-weight:500">Apply for this role</b>
+     <small style="color:var(--muted)">Posted {fmtDate(j.posted)}{j.validThrough && ` · Apply by ${fmtDate(j.validThrough)}`}</small>
+     <a class="btn btn-gold" target="_blank" rel="noopener" href={wa(waNum, `Hello, I would like to apply for the ${j.title} role${j.team ? ` (${j.team})` : ''} at ${s.name}.\nName:\nPhone:\nExperience:`)}>Apply on WhatsApp</a>
+     {c.careers.applyEmail && <a class="btn btn-line" href={`mailto:${c.careers.applyEmail}?subject=${encodeURIComponent('Application: ' + j.title)}`}>Email your CV</a>}
+    </aside></div>
+   </details>))}
+ </div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+ <div class="rv"><span class="eyebrow">Why sqft</span><h2>Grow with a <em>growing team.</em></h2></div>
+ <div class="values">
+  <div class="rv"><b>Learn materials</b><p>Training on ACP, louvers, WPC, foam boards and tiles — how they’re made and where they work.</p></div>
+  <div class="rv d1"><b>Design &amp; 3D</b><p>Interior design and visualisation roles with our associate, {s.associate.name}.</p></div>
+  <div class="rv d2"><b>Real projects</b><p>Homes, shops and facades you can point to around {s.city}.</p></div>
+  <div class="rv d3"><b>Small team</b><p>Your work is seen, and good ideas get used quickly.</p></div>
+ </div>
+</div></section>
+
+{updates.length > 0 && <section class="sec" id="updates-sec"><div class="wrap">
+ <div class="rv"><span class="eyebrow">Updates</span><h2>News from <em>the team.</em></h2></div>
+ <div class="updates" style="margin-top:24px">{updates.map((u) => <article class="update rv"><span class="tagx">{u.tag || 'Update'}</span><time datetime={u.date}>{fmtDate(u.date)}</time><h3>{u.title}</h3><p>{u.text}</p>{u.link && <a href={u.link} style="color:var(--gold);font-weight:600;font-size:.85rem">Read more →</a>}</article>)}</div>
+</div></section>}
+<Cta title="Don’t see your role?" em="Say hello anyway." text="Share your CV or portfolio on WhatsApp and tell us what you’re good at." />
+</main>
+<script is:inline slot="scripts">
+(function () {
+  var d = document, today = new Date().toISOString().slice(0, 10), jobs = d.querySelectorAll('.job');
+  // hide roles whose apply-by date passed after the last rebuild
+  jobs.forEach(function (j) { if (j.dataset.valid && j.dataset.valid < today) j.remove(); });
+  var left = d.querySelectorAll('.job').length, cnt = d.getElementById('job-count'); if (cnt) cnt.textContent = left;
+  var f = d.getElementById('job-filters');
+  if (f) f.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    f.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+    d.querySelectorAll('.job').forEach(function (j) { j.hidden = b.dataset.d !== 'All' && j.dataset.group !== b.dataset.d; });
+  });
+  if (location.hash) { var t = d.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView({ block: 'center' }); } }
+})();
+</script>
+</Base>

@@ -1,0 +1,5 @@
+---
+import { ic } from '../lib/util.js';
+const { items = [] } = Astro.props;
+---
+<div class="feat" style="margin-top:24px">{items.map((f, i) => <div class={`rv d${i % 3}`}><Fragment set:html={ic(f.icon)} /><h3>{f.title}</h3><p>{f.text}</p></div>)}</div>

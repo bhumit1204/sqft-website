@@ -1,0 +1,101 @@
+---
+import { getContent } from '../lib/content.js';
+import { ic, ARROW, WA_SVG, tel, wa, productUrl, brandUrl, orgLd } from '../lib/util.js';
+const { title, description, path, lds = [], preload, robots = 'index,follow,max-image-preview:large', active = '', solid = false } = Astro.props;
+const c = await getContent();
+const s = c.settings;
+const site = String(Astro.site).replace(/\/$/, '');
+const url = site + path;
+const brandName = Object.fromEntries(c.brands.map((b) => [b.slug, b.name.split(' ')[0]]));
+const allLd = [orgLd(c, site), ...lds];
+const cur = (k) => (active === k ? 'page' : undefined);
+const enquiry = wa(s.whatsapp, `Hello ${s.name}, I have an enquiry.`);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta name="robots" content={robots}>
+<meta name="theme-color" content="#12372a">
+<meta name="format-detection" content="telephone=no">
+<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content={s.city}>
+<meta property="og:type" content="website"><meta property="og:site_name" content={s.name}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}>
+<meta property="og:url" content={url}><meta property="og:image" content={site + '/assets/img/og-cover.jpg'}><meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon-192.png" type="image/png"><link rel="apple-touch-icon" href="/assets/img/logo-512.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+{preload && <link rel="preload" as="image" href={preload} fetchpriority="high">}
+{allLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class:list={['hdr', { always: solid }]}>
+ <div class="wrap">
+  <a class="logo" href="/" aria-label={`${s.name} — home`}><img src="/assets/img/logo-sqft.png" alt="Square Foot Innovations (sqft) logo" width="520" height="230"></a>
+  <nav class="nav" aria-label="Main">
+   <a href="/" aria-current={cur('home')}>Home</a>
+   <div class="dd"><button aria-haspopup="true" aria-current={cur('products')}>Products <Fragment set:html={ic('arrow', ' width="12" height="12" style="rotate:90deg"')} /></button><div class="dd-menu">
+    {c.products.map((p) => <a href={productUrl(p.slug)}>{p.nav}<small>{brandName[p.brand]}</small></a>)}
+    <a href="/products/"><b>All products</b></a></div></div>
+   <div class="dd"><button aria-haspopup="true" aria-current={cur('brands')}>Brands <Fragment set:html={ic('arrow', ' width="12" height="12" style="rotate:90deg"')} /></button><div class="dd-menu">
+    {c.brands.map((b) => <a href={brandUrl(b.slug)}>{b.name}<small>Channel partner</small></a>)}
+    <a href="/interiors/">{s.associate.name}<small>Associate</small></a></div></div>
+   <a href="/interiors/" aria-current={cur('interiors')}>Interiors &amp; 3D</a>
+   <a href="/about/" aria-current={cur('about')}>About</a>
+   <a href="/careers/" aria-current={cur('careers')}>Careers</a>
+   <a href="/contact/" aria-current={cur('contact')}>Contact</a>
+  </nav>
+  <div class="hdr-cta">
+   <a class="btn btn-line" href={tel(s.phones[0])}><Fragment set:html={ic('phone')} /> Call</a>
+   <a class="btn btn-gold" href="/contact/">Enquire <Fragment set:html={ARROW} /></a>
+   <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
+ </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobile">
+ <a href="/">Home</a>
+ <p class="grp">Products</p>
+ {c.products.map((p) => <a href={productUrl(p.slug)}>{p.nav}<small>{brandName[p.brand]}</small></a>)}
+ <a href="/products/">All products<small>View</small></a>
+ <p class="grp">Brands</p>
+ {c.brands.map((b) => <a href={brandUrl(b.slug)}>{b.name}<small>Channel partner</small></a>)}
+ <a href="/interiors/">Interiors &amp; 3D<small>{s.associate.name} · Associate</small></a>
+ <p class="grp">Company</p><a href="/about/">About</a><a href="/careers/">Careers</a><a href="/contact/">Contact</a>
+</nav>
+
+<slot />
+
+<footer class="ftr">
+ <div class="wrap">
+  <p class="ftr-big">Every square foot,<br><em>thoughtfully finished.</em></p>
+  <div class="ftr-grid">
+   <div><a class="flogo" href="/" aria-label="Home"><img src="/assets/img/logo-sqft-full-light.png" alt="Square Foot Innovations — smart living solutions for every square foot" width="700" height="388" loading="lazy"></a>
+    <p style="max-width:36ch">Architectural surfaces and tiles in {s.city} — channel partner for {c.brands.map((b) => b.name).join(' and ')}.</p>
+    <p class="assoc-line">Interiors &amp; 3D in association with <b>{s.associate.name}</b>.</p></div>
+   <div><h4>Products</h4><ul>{c.products.map((p) => <li><a href={productUrl(p.slug)}>{p.name}</a></li>)}</ul></div>
+   <div><h4>Company</h4><ul><li><a href="/brands/">Our brands</a></li><li><a href="/interiors/">Interiors &amp; 3D</a></li><li><a href="/about/">About us</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+   <div><h4>Showroom</h4><address style="font-style:normal"><ul><li><a href={s.mapsUrl} target="_blank" rel="noopener">{s.street},<br>{s.city}, {s.region} {s.pin}</a></li>{s.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}{s.email && <li><a href={'mailto:' + s.email}>{s.email}</a></li>}{s.instagram && <li><a href={s.instagram} target="_blank" rel="noopener">Instagram</a></li>}</ul></address></div>
+  </div>
+  <div class="ftr-bot"><span>© {year} {s.name}</span><span>{s.tagline}.</span></div>
+ </div>
+</footer>
+<nav class="abar" aria-label="Quick actions">
+ <a href={tel(s.phones[0])}><Fragment set:html={ic('phone')} />Call</a>
+ <a class="wa-b" href={enquiry} target="_blank" rel="noopener"><Fragment set:html={WA_SVG} />WhatsApp</a>
+ <a href={s.mapsUrl} target="_blank" rel="noopener"><Fragment set:html={ic('pin')} />Directions</a>
+ <a href="/contact/"><Fragment set:html={ic('chat')} />Enquire</a>
+</nav>
+<a class="wa" href={enquiry} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Fragment set:html={WA_SVG} /></a>
+<script is:inline src="/assets/js/main.js" defer></script>
+<slot name="scripts" />
+</body>
+</html>

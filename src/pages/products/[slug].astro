@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Img from '../../components/Img.astro';
+import Card from '../../components/Card.astro';
+import Rail from '../../components/Rail.astro';
+import Feat from '../../components/Feat.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { getContent } from '../../lib/content.js';
+import { ARROW, tel, wa, productUrl, brandUrl, crumbsLd, faqLd } from '../../lib/util.js';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return c.products.map((p) => ({ params: { slug: p.slug } }));
+}
+const c = await getContent();
+const s = c.settings;
+const site = String(Astro.site).replace(/\/$/, '');
+const p = c.products.find((x) => x.slug === Astro.params.slug);
+const b = c.brands.find((x) => x.slug === p.brand);
+const path = productUrl(p.slug);
+const others = [...c.products.filter((x) => x.brand === p.brand && x.slug !== p.slug), ...c.products.filter((x) => x.brand !== p.brand)].slice(0, 3);
+const prodLd = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.intro, image: p.hero ? new URL(p.hero.src, site).href : undefined,
+  brand: b ? { '@type': 'Brand', name: b.name } : undefined, url: site + path, category: 'Building materials' };
+const gallery = [p.hero, ...p.gallery].filter(Boolean).slice(0, 4);
+---
+<Base title={p.seoTitle || `${p.name} in ${s.city} | ${s.name}`} description={p.seoDescription || p.intro} path={path} active="products" preload={p.hero?.src}
+  lds={[prodLd, crumbsLd([['Home', '/'], ['Products', '/products/'], [p.name, path]], site), ...(p.faq.length ? [faqLd(p.faq)] : [])]}>
+<main id="main">
+<section class="phero">
+ <div class="wrap phero-grid">
+  <div>
+   <Crumbs items={[['Home', '/'], ['Products', '/products/'], [p.name, path]]} />
+   <p class="eyebrow" style="margin-top:22px">{p.kicker}</p>
+   <h1>{p.h1} <em>{p.h1Em}</em></h1>
+   <p class="lead">{p.intro}</p>
+   {b && <a class="brandmark" href={brandUrl(b.slug)}><img src={b.logo.src} alt={b.name} width={b.logo.w} height={b.logo.h}>Channel partner →</a>}
+   <div class="hero-actions"><a class="btn btn-gold" href={wa(s.whatsapp, `Hello, I would like details and a quote for ${p.name}.`)} target="_blank" rel="noopener">Get a quote <Fragment set:html={ARROW} /></a><a class="btn btn-line" href={tel(s.phones[0])}>Call us</a></div>
+  </div>
+  <figure class="img-rv"><Img img={p.hero} eager /></figure>
+ </div>
+</section>
+{p.features.length > 0 && <section class="sec"><div class="wrap"><div class="rv"><span class="eyebrow">Why {p.name}</span><h2>Designed to perform. <em>Made to impress.</em></h2></div><Feat items={p.features} /></div></section>}
+<section class="sec tight">
+ <div class="wrap split">
+  {p.specs.length > 0 && <div class="rv"><span class="eyebrow">Specifications</span><h2>The <em>details.</em></h2><table class="specs">{p.specs.map((r) => <tr><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}</table>{p.specNote && <p class="note">{p.specNote}</p>}</div>}
+  {p.apps.length > 0 && <div class="rv d1"><span class="eyebrow">Ideal for</span><h2>Where it <em>works best.</em></h2><ul class="tick">{p.apps.map((a) => <li>{a}</li>)}</ul></div>}
+ </div>
+</section>
+{gallery.length > 1 && <section class="sec bg-cream"><div class="wrap"><div class="rv"><span class="eyebrow">Inspiration</span><h2>See it <em>in place.</em></h2></div><div class="gallery">{gallery.map((g) => <figure class="img-rv"><Img img={g} /></figure>)}</div></div></section>}
+<Faq faq={p.faq} cls="" />
+{others.length > 0 && <section class="sec bg-cream"><div class="wrap"><div class="sec-head"><div class="rv"><span class="eyebrow">Explore more</span><h2>Pairs well <em>with.</em></h2></div><a class="link" href="/products/">All products <Fragment set:html={ARROW} /></a></div><Rail>{others.map((x, i) => <Card p={x} i={i} brands={c.brands} />)}</Rail></div></section>}
+<Cta title={`See ${p.name}`} em="in person." />
+</main>
+</Base>
