@@ -145,6 +145,8 @@ em{font-style:italic;color:var(--gold)}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{flex:0 0 78%;scroll-snap-align:start}
+/* Cards inside a swipe row never animate on their own: changing them mid-swipe makes mobile browsers snap the row back. The row reveals as a whole instead. */
+.rail>.rv{opacity:1;transform:none;transition:none}
 .swipe{display:flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .swipe i{width:34px;height:1px;background:var(--gold);position:relative;overflow:hidden}
 .swipe i::after{content:"";position:absolute;inset:0;background:var(--green);animation:sw 1.8s infinite}

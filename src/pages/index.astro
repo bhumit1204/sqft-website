@@ -103,7 +103,7 @@ const heroImgs = s.photos.heroImages.slice(0, 3);
 <section class="sec bg-cream">
  <div class="wrap">
   <div class="sec-head"><div class="rv"><span class="eyebrow">How to choose</span><h2>Don’t choose materials <em>just by looks.</em></h2></div><p class="lead rv d1">A beautiful finish matters — but it’s one part of the story. Here’s what else we help you weigh up.</p></div>
-  <div class="crit rail">{crit.map(([a, b, t], i) => <div class={`rv d${i % 3}`}><Fragment set:html={ic(a)} /><h3>{b}</h3><p>{t}</p></div>)}</div><p class="swipe" aria-hidden="true"><i></i>Swipe</p>
+  <div class="crit rail rv">{crit.map(([a, b, t], i) => <div class={`rv d${i % 3}`}><Fragment set:html={ic(a)} /><h3>{b}</h3><p>{t}</p></div>)}</div><p class="swipe" aria-hidden="true"><i></i>Swipe</p>
  </div>
 </section>
 
