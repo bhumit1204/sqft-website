@@ -142,7 +142,7 @@ em{font-style:italic;color:var(--gold)}
 .dark .img-rv{--cover:var(--green-3)}
 
 /* Rail: swipe on phone, grid on desktop */
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:4px 20px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{flex:0 0 78%;scroll-snap-align:start}
 /* Cards inside a swipe row never animate on their own: changing them mid-swipe makes mobile browsers snap the row back. The row reveals as a whole instead. */

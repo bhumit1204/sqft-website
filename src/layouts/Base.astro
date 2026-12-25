@@ -11,6 +11,8 @@ const allLd = [orgLd(c, site), ...lds];
 const cur = (k) => (active === k ? 'page' : undefined);
 const enquiry = wa(s.whatsapp, `Hello ${s.name}, I have an enquiry.`);
 const year = new Date().getFullYear();
+// Version tag for CSS/JS so phones always fetch the files from the latest deployment.
+const v = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || String(Date.now());
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -31,7 +33,7 @@ const year = new Date().getFullYear();
 <link rel="icon" href="/assets/img/favicon-192.png" type="image/png"><link rel="apple-touch-icon" href="/assets/img/logo-512.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href={`/assets/css/style.css?v=${v}`}>
 {preload && <link rel="preload" as="image" href={preload} fetchpriority="high">}
 {allLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
 </head>
@@ -95,7 +97,7 @@ const year = new Date().getFullYear();
  <a href="/contact/"><Fragment set:html={ic('chat')} />Enquire</a>
 </nav>
 <a class="wa" href={enquiry} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Fragment set:html={WA_SVG} /></a>
-<script is:inline src="/assets/js/main.js" defer></script>
+<script is:inline src={`/assets/js/main.js?v=${v}`} defer></script>
 <slot name="scripts" />
 </body>
 </html>
