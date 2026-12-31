@@ -48,6 +48,8 @@ function normalize(c) {
     ...seed.settings, ...Object.fromEntries(Object.entries(s).filter(([, v]) => v != null && v !== '')),
     materialEdit: (s.materialEdit || seed.settings.materialEdit).map((m) => ({ ...m, image: sizeImg(m.image, 1100) })),
   };
+  // The old address-search link only guessed the location: use the real Maps link instead.
+  if (!settings.mapsUrl || /maps\/search\/\?api=1&query=Skyview/.test(settings.mapsUrl)) settings.mapsUrl = seed.settings.mapsUrl;
   // page photos: each one falls back to the seed photo if it was left empty
   const ph = s.photos || {}, sp = seed.settings.photos;
   const pickArr = (a, b) => (a && a.filter((x) => x && x.src).length ? a.filter((x) => x && x.src) : b).map((x) => sizeImg(x, 1100));

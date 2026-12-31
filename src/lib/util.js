@@ -30,6 +30,8 @@ export function orgLd(c, site) {
     makesOffer: c.products.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: p.name, url: site + productUrl(p.slug) } })),
   };
   const oh = hoursLd(s.openingHours); if (oh.length) d.openingHoursSpecification = oh;
+  const m = String(s.mapCoords || '').match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+  if (m) d.geo = { '@type': 'GeoCoordinates', latitude: Number(m[1]), longitude: Number(m[2]) };
   if (s.email) d.email = s.email;
   if (s.instagram) d.sameAs = [s.instagram];
   return d;

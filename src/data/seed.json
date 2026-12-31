@@ -14,7 +14,7 @@
   "whatsapp": "919511911711",
   "email": "",
   "instagram": "",
-  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Skyview+Tower+College+Corner+Sangli",
+  "mapsUrl": "https://maps.app.goo.gl/RStL3dadQzGke5FC7",
   "heroLead": "Facades, walls, ceilings, doors and floors — a complete range of architectural surfaces from brands we trust, chosen for how they look and how they last.",
   "associate": {
    "name": "Neo Design",
@@ -234,7 +234,8 @@
     "h": 1140,
     "alt": "Interior finished with walnut slatted louvers"
    }
-  }
+  },
+  "mapCoords": "16.863169601873313, 74.57725892581556"
  },
  "brands": [
   {
