@@ -8,7 +8,7 @@ const dataset = (process.env.SANITY_DATASET || import.meta.env.SANITY_DATASET ||
 const IMG = `{alt, "src": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height}`;
 const QUERY = `{
   "settings": *[_type == "siteSettings"][0]{
-    siteUrl, name, tagline, homeSeoTitle, homeSeoDescription, openingHours, hoursNote, googleVerification, mapCoords, mapEmbed, street, city, region, pin, phones, whatsapp, email, instagram, mapsUrl, heroLead,
+    siteUrl, name, tagline, homeSeoTitle, homeSeoDescription, openingHours, hoursNote, googleVerification, mapPlace, mapCoords, mapEmbed, street, city, region, pin, phones, whatsapp, email, instagram, mapsUrl, heroLead,
     associate, homeFaq, interiorsFaq,
     "materialEdit": materialEdit[]{name, specs, "image": image${IMG}},
     careersWhatsapp, careersEmail,

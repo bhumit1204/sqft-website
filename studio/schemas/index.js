@@ -47,6 +47,8 @@ export const siteSettings = defineType({
     defineField({ name: 'pin', title: 'PIN code', type: 'string', group: 'contact' }),
     defineField({ name: 'mapsUrl', title: 'Google Maps link (for “Directions” buttons)', type: 'url', group: 'contact',
       description: 'In Google Maps open the showroom, tap Share and copy the link (e.g. https://maps.app.goo.gl/…).' }),
+    defineField({ name: 'mapPlace', title: 'Google Maps listing name & address (shows your business card on the map)', type: 'string', group: 'contact',
+      description: 'Exactly as your listing shows in Google Maps, e.g. Square Foot Innovations, Sky View Tower, College Corner, Sangli. Used together with the coordinates below.' }),
     defineField({ name: 'mapCoords', title: 'Map pin coordinates (for the map on the contact page)', type: 'string', group: 'contact',
       description: 'In Google Maps on a computer, right-click the exact showroom spot and click the numbers at the top of the menu to copy them, then paste here, e.g. 16.8524, 74.5815',
       validation: (r) => r.regex(/^\s*-?\d{1,2}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?\s*$/, { name: 'latitude, longitude' }) }),
