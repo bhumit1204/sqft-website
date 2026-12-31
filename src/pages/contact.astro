@@ -7,7 +7,12 @@ const c = await getContent();
 const s = c.settings;
 const site = String(Astro.site).replace(/\/$/, '');
 const hours = hoursRows(s.openingHours);
-const mapQ = encodeURIComponent(`${s.street}, ${s.city}, ${s.region}`);
+// Map: embed code from the admin panel → exact coordinates → the address text
+const embedSrc = (String(s.mapEmbed || '').match(/src=["']([^"']+)["']/) || [])[1] || (/^https:\/\/www\.google\.com\/maps\/embed/.test(String(s.mapEmbed || '').trim()) ? String(s.mapEmbed).trim() : '');
+const coords = String(s.mapCoords || '').replace(/\s+/g, '');
+const mapSrc = /^https:\/\/www\.google\.com\/maps\/embed/.test(embedSrc) ? embedSrc
+  : coords ? `https://www.google.com/maps?q=${encodeURIComponent(coords)}&z=17&output=embed`
+  : `https://www.google.com/maps?q=${encodeURIComponent(`${s.street}, ${s.city}, ${s.region}`)}&output=embed`;
 ---
 <Base title={`Contact ${s.name} | Showroom in ${s.city}`}
   description={`Visit our showroom at ${s.street}, ${s.city}. Call ${s.phones[0]} or WhatsApp us for prices, samples and quotes.`}
@@ -37,7 +42,7 @@ const mapQ = encodeURIComponent(`${s.street}, ${s.city}, ${s.region}`);
   <button class="btn btn-gold" type="submit">Send on WhatsApp <Fragment set:html={ARROW} /></button>
  </form>
 </div>
-<div class="wrap"><div class="map rv"><iframe title={`Map to ${s.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${mapQ}&output=embed`}></iframe></div></div>
+<div class="wrap"><div class="map rv"><iframe title={`Map to ${s.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={mapSrc}></iframe></div></div>
 </section>
 </main>
 </Base>
