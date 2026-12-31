@@ -85,9 +85,9 @@ const v = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || String(Date.n
    <div><a class="flogo" href="/" aria-label="Home"><img src="/assets/img/logo-sqft-full-light.png" alt="Square Foot Innovations — smart living solutions for every square foot" width="700" height="388" loading="lazy"></a>
     <p style="max-width:36ch">Architectural surfaces and tiles in {s.city} — channel partner for {c.brands.map((b) => b.name).join(' and ')}.</p>
     <p class="assoc-line">Interiors &amp; 3D in association with <b>{s.associate.name}</b>.</p></div>
-   <div><h4>Products</h4><ul>{c.products.map((p) => <li><a href={productUrl(p.slug)}>{p.name}</a></li>)}</ul></div>
-   <div><h4>Company</h4><ul><li><a href="/brands/">Our brands</a></li><li><a href="/interiors/">Interiors &amp; 3D</a></li><li><a href="/about/">About us</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-   <div><h4>Showroom</h4><address style="font-style:normal"><ul><li><a href={s.mapsUrl} target="_blank" rel="noopener">{s.street},<br>{s.city}, {s.region} {s.pin}</a></li>{s.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}{hours.map((h) => <li>{h.days} · {h.time}</li>)}{s.email && <li><a href={'mailto:' + s.email}>{s.email}</a></li>}{s.instagram && <li><a href={s.instagram} target="_blank" rel="noopener">Instagram</a></li>}</ul></address></div>
+   <div><h2 class="fh">Products</h2><ul>{c.products.map((p) => <li><a href={productUrl(p.slug)}>{p.name}</a></li>)}</ul></div>
+   <div><h2 class="fh">Company</h2><ul><li><a href="/brands/">Our brands</a></li><li><a href="/interiors/">Interiors &amp; 3D</a></li><li><a href="/about/">About us</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+   <div><h2 class="fh">Showroom</h2><address style="font-style:normal"><ul><li><a href={s.mapsUrl} target="_blank" rel="noopener">{s.street},<br>{s.city}, {s.region} {s.pin}</a></li>{s.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}{hours.map((h) => <li>{h.days} · {h.time}</li>)}{s.email && <li><a href={'mailto:' + s.email}>{s.email}</a></li>}{s.instagram && <li><a href={s.instagram} target="_blank" rel="noopener">Instagram</a></li>}</ul></address></div>
   </div>
   <div class="ftr-bot"><span>© {year} {s.name}</span><span>{s.tagline}.</span></div>
  </div>
