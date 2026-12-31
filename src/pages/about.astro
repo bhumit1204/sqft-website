@@ -14,8 +14,8 @@ const names = c.brands.map((b) => b.name).join(' and ');
 const heroImg = s.photos.aboutHero;
 const rangeImg = s.photos.aboutImage;
 ---
-<Base title={`About ${s.name} (sqft) | Architectural Surfaces, ${s.city}`}
-  description={`${s.name} is a ${s.city} company for architectural surfaces — channel partner for ${names}, with interiors & 3D by associate ${s.associate.name}.`}
+<Base title={`About ${s.name} | Surfaces & Tiles, ${s.city}`}
+  description={`${s.name} is a ${s.city} architectural surfaces company and channel partner for ${names}, with interiors & 3D by ${s.associate.name}.`}
   path="/about/" active="about" lds={[crumbsLd([['Home', '/'], ['About', '/about/']], site)]}>
 <main id="main">
 <section class="phero"><div class="wrap phero-grid">

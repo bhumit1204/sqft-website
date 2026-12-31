@@ -13,7 +13,7 @@ const tagNames = { exterior: 'Exterior', interior: 'Interior', wet: 'Wet areas',
 const used = [...new Set(c.products.flatMap((p) => p.tags))].filter((t) => tagNames[t]);
 const chips = [['all', 'All'], ...c.brands.map((b) => [b.slug, b.name.split(' ')[0]]), ...used.map((t) => [t, tagNames[t]])];
 ---
-<Base title={`Products | ${c.products.map((p) => p.nav).join(', ')} — ${s.city}`}
+<Base title={`Products — ACP, Louvers, WPC Doors & Tiles in ${s.city} | sqft`}
   description={`Browse the ${s.name} range in ${s.city}: ${c.products.map((p) => p.name).join(', ')}.`}
   path={path} active="products"
   lds={[crumbsLd([['Home', '/'], ['Products', path]], site), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: c.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site + productUrl(p.slug), name: p.name })) }]}>

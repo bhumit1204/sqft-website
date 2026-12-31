@@ -26,16 +26,16 @@ const jobLd = jobs.map((j) => ({
   jobLocation: { '@type': 'Place', address },
 }));
 ---
-<Base title={`Careers at ${s.name} | Jobs in ${s.city} — Sales, Interiors & 3D`}
-  description={`Join ${s.name} in ${s.city}. Open roles in sales, operations, marketing, and interior design & 3D with our associate ${s.associate.name}. Apply on WhatsApp.`}
+<Base title={`Careers & Jobs in ${s.city} | ${s.name}`}
+  description={jobs.length ? `Join ${s.name} in ${s.city}: ${jobs.length} open role${jobs.length > 1 ? 's' : ''} including ${jobs.slice(0, 2).map((j) => j.title).join(' and ')}. Apply on WhatsApp.` : `Work with ${s.name} in ${s.city} — materials, design and interiors & 3D with ${s.associate.name}. Share your CV on WhatsApp.`}
   path="/careers/" active="careers" lds={[crumbsLd([['Home', '/'], ['Careers', '/careers/']], site), ...jobLd]}>
 <main id="main">
 <section class="phero"><div class="wrap phero-grid">
  <div><Crumbs items={[['Home', '/'], ['Careers', '/careers/']]} />
-  <p class="eyebrow" style="margin-top:22px">Careers · <span id="job-count">{jobs.length}</span> open roles</p>
+  <p class="eyebrow" style="margin-top:22px">{jobs.length ? <>Careers · <span id="job-count">{jobs.length}</span> open role{jobs.length > 1 ? 's' : ''}</> : 'Careers'}</p>
   <h1>Build every square foot <em>with us.</em></h1>
   <p class="lead">Join a {s.city} team working with materials, design and people — across our showroom and our interiors &amp; 3D work with associate {s.associate.name}.</p>
-  <div class="hero-actions"><a class="btn btn-gold" href="#open-roles">See open roles <Fragment set:html={ARROW} /></a><a class="btn btn-line" href="#updates-sec">Team updates</a></div></div>
+  <div class="hero-actions"><a class="btn btn-gold" href="#open-roles">{jobs.length ? 'See open roles' : 'Share your CV'} <Fragment set:html={ARROW} /></a>{updates.length > 0 && <a class="btn btn-line" href="#updates-sec">Team updates</a>}</div></div>
  <figure class="img-rv"><Img img={hero} eager /></figure>
 </div></section>
 

@@ -1,6 +1,6 @@
 ---
 import { getContent } from '../lib/content.js';
-import { ic, ARROW, WA_SVG, tel, wa, productUrl, brandUrl, orgLd } from '../lib/util.js';
+import { ic, ARROW, WA_SVG, tel, wa, productUrl, brandUrl, orgLd, hoursRows } from '../lib/util.js';
 const { title, description, path, lds = [], preload, robots = 'index,follow,max-image-preview:large', active = '', solid = false } = Astro.props;
 const c = await getContent();
 const s = c.settings;
@@ -11,6 +11,7 @@ const allLd = [orgLd(c, site), ...lds];
 const cur = (k) => (active === k ? 'page' : undefined);
 const enquiry = wa(s.whatsapp, `Hello ${s.name}, I have an enquiry.`);
 const year = new Date().getFullYear();
+const hours = hoursRows(s.openingHours);
 // Version tag for CSS/JS so phones always fetch the files from the latest deployment.
 const v = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || String(Date.now());
 ---
@@ -25,6 +26,7 @@ const v = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || String(Date.n
 <meta name="robots" content={robots}>
 <meta name="theme-color" content="#12372a">
 <meta name="format-detection" content="telephone=no">
+{s.googleVerification && <meta name="google-site-verification" content={s.googleVerification}>}
 <meta name="geo.region" content="IN-MH"><meta name="geo.placename" content={s.city}>
 <meta property="og:type" content="website"><meta property="og:site_name" content={s.name}>
 <meta property="og:title" content={title}><meta property="og:description" content={description}>
@@ -85,7 +87,7 @@ const v = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || String(Date.n
     <p class="assoc-line">Interiors &amp; 3D in association with <b>{s.associate.name}</b>.</p></div>
    <div><h4>Products</h4><ul>{c.products.map((p) => <li><a href={productUrl(p.slug)}>{p.name}</a></li>)}</ul></div>
    <div><h4>Company</h4><ul><li><a href="/brands/">Our brands</a></li><li><a href="/interiors/">Interiors &amp; 3D</a></li><li><a href="/about/">About us</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-   <div><h4>Showroom</h4><address style="font-style:normal"><ul><li><a href={s.mapsUrl} target="_blank" rel="noopener">{s.street},<br>{s.city}, {s.region} {s.pin}</a></li>{s.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}{s.email && <li><a href={'mailto:' + s.email}>{s.email}</a></li>}{s.instagram && <li><a href={s.instagram} target="_blank" rel="noopener">Instagram</a></li>}</ul></address></div>
+   <div><h4>Showroom</h4><address style="font-style:normal"><ul><li><a href={s.mapsUrl} target="_blank" rel="noopener">{s.street},<br>{s.city}, {s.region} {s.pin}</a></li>{s.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}{hours.map((h) => <li>{h.days} · {h.time}</li>)}{s.email && <li><a href={'mailto:' + s.email}>{s.email}</a></li>}{s.instagram && <li><a href={s.instagram} target="_blank" rel="noopener">Instagram</a></li>}</ul></address></div>
   </div>
   <div class="ftr-bot"><span>© {year} {s.name}</span><span>{s.tagline}.</span></div>
  </div>

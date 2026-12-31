@@ -46,6 +46,23 @@ export const siteSettings = defineType({
     defineField({ name: 'region', title: 'State', type: 'string', group: 'contact' }),
     defineField({ name: 'pin', title: 'PIN code', type: 'string', group: 'contact' }),
     defineField({ name: 'mapsUrl', title: 'Google Maps link', type: 'url', group: 'contact' }),
+    defineField({
+      name: 'openingHours', title: 'Showroom opening hours', type: 'array', group: 'contact',
+      description: 'Add one row per set of days with the same hours, e.g. Mon–Sat 10:00–20:00. Leave empty to hide hours on the site.',
+      of: [defineArrayMember({
+        type: 'object', name: 'hoursRow',
+        fields: [
+          defineField({ name: 'days', type: 'array', of: [{ type: 'string' }], validation: (r) => r.required().min(1),
+            options: { list: [{ title: 'Mon', value: 'Mo' }, { title: 'Tue', value: 'Tu' }, { title: 'Wed', value: 'We' }, { title: 'Thu', value: 'Th' }, { title: 'Fri', value: 'Fr' }, { title: 'Sat', value: 'Sa' }, { title: 'Sun', value: 'Su' }], layout: 'grid' } }),
+          defineField({ name: 'opens', title: 'Opens (24-hour, e.g. 10:00)', type: 'string', validation: (r) => r.required().regex(/^([01]\d|2[0-3]):[0-5]\d$/, { name: 'HH:MM' }) }),
+          defineField({ name: 'closes', title: 'Closes (24-hour, e.g. 20:00)', type: 'string', validation: (r) => r.required().regex(/^([01]\d|2[0-3]):[0-5]\d$/, { name: 'HH:MM' }) }),
+        ],
+        preview: { select: { days: 'days', o: 'opens', c: 'closes' }, prepare: ({ days = [], o, c }) => ({ title: `${days.join(', ')}  ${o || ''}–${c || ''}` }) },
+      })],
+    }),
+    defineField({ name: 'hoursNote', title: 'Note under the hours (optional)', type: 'string', group: 'contact', description: 'e.g. Closed on public holidays' }),
+    defineField({ name: 'googleVerification', title: 'Google Search Console verification code', type: 'string', group: 'home',
+      description: 'In Search Console choose “HTML tag” and paste only the content value, e.g. abc123XYZ…' }),
     defineField({ name: 'homeSeoTitle', title: 'Home page — Google title', type: 'string', group: 'home', validation: (r) => r.max(70).warning() }),
     defineField({ name: 'homeSeoDescription', title: 'Home page — Google description', type: 'text', rows: 3, group: 'home', validation: (r) => r.max(170).warning() }),
     defineField({ name: 'heroLead', title: 'Home intro text (under the big headline)', type: 'text', rows: 3, group: 'home' }),

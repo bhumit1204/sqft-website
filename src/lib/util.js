@@ -29,6 +29,7 @@ export function orgLd(c, site) {
     brand: c.brands.map((b) => ({ '@type': 'Brand', name: b.name })),
     makesOffer: c.products.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: p.name, url: site + productUrl(p.slug) } })),
   };
+  const oh = hoursLd(s.openingHours); if (oh.length) d.openingHoursSpecification = oh;
   if (s.email) d.email = s.email;
   if (s.instagram) d.sameAs = [s.instagram];
   return d;
@@ -37,3 +38,17 @@ export const crumbsLd = (items, site) => ({ '@context': 'https://schema.org', '@
   itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: site + u })) });
 export const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+
+// Opening hours: [{days:['Mo','Tu'], opens:'10:00', closes:'20:00'}] → display rows and schema.org spec
+const DAY = { Mo: ['Monday', 'Mon'], Tu: ['Tuesday', 'Tue'], We: ['Wednesday', 'Wed'], Th: ['Thursday', 'Thu'], Fr: ['Friday', 'Fri'], Sa: ['Saturday', 'Sat'], Su: ['Sunday', 'Sun'] };
+const ORDER = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const t12 = (t) => { const [h, m] = String(t).split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; const hh = h % 12 || 12; return m ? `${hh}:${String(m).padStart(2, '0')} ${ap}` : `${hh} ${ap}`; };
+function dayRange(days) {
+  const idx = [...new Set(days)].filter((d) => DAY[d]).map((d) => ORDER.indexOf(d)).sort((a, b) => a - b);
+  const runs = []; for (const i of idx) { const r = runs[runs.length - 1]; if (r && i === r[1] + 1) r[1] = i; else runs.push([i, i]); }
+  return runs.map(([a, b]) => (a === b ? DAY[ORDER[a]][1] : `${DAY[ORDER[a]][1]}–${DAY[ORDER[b]][1]}`)).join(', ');
+}
+export const hoursRows = (rows = []) => (rows || []).filter((r) => r && r.days?.length && r.opens && r.closes)
+  .map((r) => ({ days: dayRange(r.days), time: `${t12(r.opens)} – ${t12(r.closes)}` }));
+export const hoursLd = (rows = []) => (rows || []).filter((r) => r && r.days?.length && r.opens && r.closes)
+  .map((r) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: r.days.filter((d) => DAY[d]).map((d) => DAY[d][0]), opens: r.opens, closes: r.closes }));

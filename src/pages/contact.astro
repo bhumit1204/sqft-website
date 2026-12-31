@@ -2,14 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import { getContent } from '../lib/content.js';
-import { ic, ARROW, WA_SVG, tel, wa, crumbsLd } from '../lib/util.js';
+import { ic, ARROW, WA_SVG, tel, wa, crumbsLd, hoursRows } from '../lib/util.js';
 const c = await getContent();
 const s = c.settings;
 const site = String(Astro.site).replace(/\/$/, '');
+const hours = hoursRows(s.openingHours);
 const mapQ = encodeURIComponent(`${s.street}, ${s.city}, ${s.region}`);
 ---
 <Base title={`Contact ${s.name} | Showroom in ${s.city}`}
-  description={`Visit ${s.name} at ${s.street}, ${s.city}. Call ${s.phones.join(' / ')} or WhatsApp us for ${c.products.slice(0, 3).map((p) => p.nav).join(', ')}, tiles and interiors.`}
+  description={`Visit our showroom at ${s.street}, ${s.city}. Call ${s.phones[0]} or WhatsApp us for prices, samples and quotes.`}
   path="/contact/" active="contact" solid lds={[crumbsLd([['Home', '/'], ['Contact', '/contact/']], site)]}>
 <main id="main">
 <section class="phero" style="padding-bottom:30px"><div class="wrap">
@@ -21,6 +22,7 @@ const mapQ = encodeURIComponent(`${s.street}, ${s.city}, ${s.region}`);
 <section class="sec" style="padding-top:30px"><div class="wrap contact-grid">
  <div class="info-list rv">
   <div class="ci"><Fragment set:html={ic('pin')} /><div><small>Showroom</small><p class="ci-main">{s.street},<br>{s.city}, {s.region} {s.pin}</p><a class="link" href={s.mapsUrl} target="_blank" rel="noopener">Get directions <Fragment set:html={ARROW} /></a></div></div>
+  {hours.length > 0 && <div class="ci"><Fragment set:html={ic('clock')} /><div><small>Showroom hours</small>{hours.map((h) => <p class="ci-main"><b style="font-weight:600">{h.days}</b> · {h.time}</p>)}{s.hoursNote && <span class="ci-sub">{s.hoursNote}</span>}</div></div>}
   <div class="ci"><Fragment set:html={ic('phone')} /><div><small>{s.phones.length > 1 ? 'Call us · either number' : 'Call us'}</small><div class="nums">{s.phones.map((p) => <a href={tel(p)}><Fragment set:html={ic('phone')} />{p}</a>)}</div></div></div>
   <a class="ci ci-wa" href={wa(s.whatsapp, `Hello ${s.name}, I have an enquiry.`)} target="_blank" rel="noopener"><Fragment set:html={WA_SVG} /><div><small>WhatsApp</small><span class="ci-main">{s.phones[0]}</span><span class="ci-sub">Usually the quickest way to reach us</span></div><Fragment set:html={ARROW} /></a>
   {s.email && <div class="ci"><Fragment set:html={ic('mail')} /><div><small>Email</small><a class="ci-main" href={'mailto:' + s.email}>{s.email}</a></div></div>}

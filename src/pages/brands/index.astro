@@ -11,7 +11,7 @@ const s = c.settings;
 const site = String(Astro.site).replace(/\/$/, '');
 const names = c.brands.map((b) => b.name).join(' and ');
 ---
-<Base title={`Channel Partners | ${c.brands.map((b) => b.name).join(' & ')} in ${s.city} — ${s.name}`}
+<Base title={`${c.brands.map((b) => b.name.split(' ')[0]).join(' & ')} Channel Partner in ${s.city} | sqft`}
   description={`${s.name} is the channel partner for ${names} in ${s.city}, with interiors and 3D by associate ${s.associate.name}.`}
   path="/brands/" active="brands" lds={[crumbsLd([['Home', '/'], ['Brands', '/brands/']], site)]}>
 <main id="main">
