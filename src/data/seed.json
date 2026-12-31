@@ -236,7 +236,8 @@
    }
   },
   "mapCoords": "16.863169601873313, 74.57725892581556",
-  "mapPlace": "Square Foot Innovations, Sky View Tower, opposite Bharat Petroleum, College Corner, Gokul Nagar, Sangli, Maharashtra 416416"
+  "mapPlace": "Square Foot Innovations, Sky View Tower, opposite Bharat Petroleum, College Corner, Gokul Nagar, Sangli, Maharashtra 416416",
+  "mapEmbed": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d477.28220115135014!2d74.5768633!3d16.8631465!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc119708f564bf1%3A0xac9dee97c8b7c86d!2sSquare%20Foot%20Innovations!5e0!3m2!1sen!2sin!4v1798706437906!5m2!1sen!2sin\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>"
  },
  "brands": [
   {
